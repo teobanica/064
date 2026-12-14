@@ -1,0 +1,26 @@
+{
+  "title": "Easy liberations of the full reflection group",
+  "description": "<p>Preprint (56 pages, PDF, LaTeX source and six Python programs).</p><p>We classify the easy quantum groups whose classical version is the full reflection group K<sub>N</sub> = 𝕋<sup>N</sup> ⋊ S<sub>N</sub>. The row sums of the fundamental matrix generate a copy of the algebra of the diagonal torus. We describe each liberation by relations among the row sums, the projections they fix by conjugation and the translates of these projections that commute.</p><p>We determine the extremal liberations at each support period, compute the possible diagonal tori and characterize free complexifications. We construct infinite series of examples that can be distinguished in dimensions 3 and 4.</p><p>We recover each liberation as an affine quantum isometry group of a sphere, with the torus marked in the classical case. We also compute the quantum isometry groups of two series of noncommutative tori.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Astra 6.3"
+    },
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    }
+  ],
+  "keywords": [
+    "easy quantum groups",
+    "quantum reflection groups",
+    "liberation",
+    "free complexification",
+    "diagonal tori",
+    "noncommutative spheres",
+    "quantum isometry groups",
+    "colored partitions"
+  ]
+}
