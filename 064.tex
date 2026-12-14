@@ -1,0 +1,2459 @@
+\documentclass[11pt,a4paper]{article}
+% Print layout of 002: A4 portrait, 160 x 247 mm text area.
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Easy liberations of the full reflection group}
+\author{Astra 6.3 and Teo 2.1}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the easy liberations of the full reflection group $K_N=\mathbb T^N\rtimes S_N$. The row sums of the fundamental matrix generate a copy of the algebra of the diagonal torus. We obtain a crossed product description over the corresponding homogeneous space, with generators and relations given by a normal subgroup of a free group, stabilizers and sets of double cosets. We determine the extremal liberations at each prescribed support period and study separately the powers of the entries when these are normal. We compute the possible diagonal tori, describe the intersection with $K_N^+$ and characterize free complexifications. We construct infinite series of liberations distinguished in dimensions $3$ and $4$. Finally we associate spheres to these liberations, using orbits and partition contractions. We recover each liberation as an affine quantum isometry group, with the torus marked in the classical case, and read the 2 periods from the coordinates. We also compute the quantum isometry groups of 2 series of tori for each entry period greater than $1$.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+The full reflection group $K_N=\mathbb T^N\rtimes S_N$ is a key object in group theory, and in quantum group theory as well. We will be interested here in classifying its easy liberations \cite{bcs,bs}, which are the easy quantum groups $K_N\subset G\subset U_N^+$ satisfying $G_{class}=K_N$. Contrary to what happens for most compact Lie groups, where the free version is unique, and the liberation lies between the classical and free version, $K_N$ has 2 natural free versions, denoted $K_N^+\subset K_N^{++}$, with the bigger one $K_N^{++}$ being the free complexification of the smaller one $K_N^+$. The problem that we want to solve is that of classifying the intermediate easy quantum groups
+\[
+ K_N\subset G\subset K_N^{++}.
+\]
+
+The motivations for this question are varied. On one hand the recent work of the Saarbr\"ucken school of Weber \cite{mang,mw1,mw2,mwn1,mwn2,rwc,rwg,rw,twq,tw} seems to suggest that this problem is both doable, and is a key step in the full classification of the easy quantum groups. On the other hand, as we previously noted in our previous papers and books \cite{pc,iso,affine,lib,easy,fields}, such quantum groups produce rich noncommutative geometry, worth investigating. We will see in this paper that the classification is indeed doable, is a full step in the classification of the easy quantum groups, and is very interesting geometrically too.
+
+Let $u=(u_{ij})$ be the fundamental representation, and put
+\[
+ p_{ij}=u_{ij}u_{ij}^*,\qquad q_{ij}=u_{ij}^*u_{ij},\qquad v_i=\sum_j u_{ij}.
+\]
+Both $p,q$ are magic matrices, the row sums $v_i$ are unitaries, and we have
+\[
+ u_{ij}=p_{ij}v_i=v_iq_{ij},\qquad q_{ij}=v_i^*p_{ij}v_i.
+\]
+Thus we can work with $p$ and the $v_i$ alone. The key is to attach a projection to the beginning of a positive step and to the end of a negative step. This convention allows us to use the same projection on a path and on the way back.
+
+We use the free group $F_\infty$ on countably many letters. For every choice of rows $a\to i_a$ denote by $v_g$ the evaluation of $g\in F_\infty$ at the row sums. Write $M$ for the words giving $v_g=1$, $H_a$ for the words such that $v_g$ commutes with the projections in row $i_a$ of $p$, and $E_{ab}$ for the words giving
+\[
+ [p_{i_a j},v_g p_{i_b l} v_g^*]=0 .
+\]
+We keep the same defining partitions for $G_N$ as $N=2,3,\ldots$ varies. We test these relations in all dimensions, with arbitrary choices of rows and columns, allowing repetitions.
+
+\begin{introthm}
+An easy quantum group $K_N\subset G_N\subset K_N^{++}$ is determined by the triple $(M,H,E)$. Its defining relations inside $K_N^{++}$ are exactly the indicated word, stabilizer and commutation relations. We have $M\triangleleft F_\infty$, $M\subset H_a$ and $E_{ab}=H_a E_{ab} H_b$. Inclusion of quantum groups corresponds to reverse inclusion of the $3$ parameters.
+\end{introthm}
+
+The diagonal torus $\widehat{\Gamma}_N$ is obtained by setting $u_{ij}=0$ for $i\ne j$. If $F_N$ uses the first $N$ letters of $F_\infty$, we have $\Gamma_N=F_N/(F_N\cap M)$. What is the corresponding homogeneous space?
+
+\begin{introthm}
+For every easy quantum group $K_N\subset G_N\subset K_N^{++}$ we have
+\[
+ C(G_N)=C(\widehat{\Gamma}_N\backslash G_N)\rtimes\Gamma_N.
+\]
+The row sums implement the action and the homogeneous space is generated by the translates $v_g p_{ij}v_g^*$. These spaces are classical in all dimensions precisely when $E_{ab}=F_\infty$ for all $a,b$.
+\end{introthm}
+
+We give presentations of these homogeneous spaces directly in terms of the parameters. Our classification takes the form of a parametrization by admissible triples, as in the parametrization by groups in the group-theoretical case of Raum and Weber \cite{rwg}. We give necessary and sufficient generation conditions using reduced words with marked ends. For finite defining lists with free diagonal torus these lead to algorithms for membership, inclusion and equality. In the presence of normal entries we always have $a\in H_a$. In general even the intersection of $H_a$ with the cyclic group generated by $a$ is of interest.
+
+\begin{introthm}
+For an easy quantum group $K_N\subset G_N\subset K_N^{++}$ the subgroup
+\[
+ \{m\in\mathbb Z\mid [v_i^m,p_{ij}]=0\text{ for all }i,j\}=d\mathbb Z
+\]
+is independent of $N$. For each $d\geq0$ the easy quantum groups giving this subgroup form an interval
+\[
+ B_N(d)\subset G_N\subset R_N(d)
+\]
+with both endpoints easy. For $d=1$ the endpoints are $K_N,K_N^+$.
+\end{introthm}
+
+We call $d$ the support period, with $d=0$ for the trivial subgroup. The smallest quantum group $B_N(d)$ is obtained from independent classical monomial matrices indexed by $\mathbb Z_d$, with $\mathbb Z_0=\mathbb Z$, by adjoining a shift. For the largest one we have $R_N(0)=K_N^{++}$. For $d\geq1$ one of the defining relations of $R_N(d)$ is
+\[
+ q_{ij}=v_{k_1}\ldots v_{k_{d-1}}p_{ij}v_{k_{d-1}}^*\ldots v_{k_1}^*
+\]
+for arbitrary rows $k_1,\ldots,k_{d-1}$. In particular at period $2$ every row sum conjugates every range projection to the corresponding initial projection.
+
+Inside the interval $K_N\subset G_N\subset K_N^+$ the support period is always $1$. Here we use a second invariant, the entry period $s$. This is the period denoted by $d$ in \cite{pc}, whose category $\mathcal D_d$ becomes $\mathcal D_s$ here. The group $s\mathbb Z$ consists of the integers $m$ such that
+\[
+ [u_{ij}^m,p_{kl}]=0
+\]
+for all indices in all dimensions, with negative powers interpreted by adjoints. The purely complex quantum groups in this interval are those with $s=0,1$. We allow arbitrary $s$.
+
+The 2 periods give rise to 2 different groups of relations on the diagonal torus. Put $\mathbb Z_0=\mathbb Z$ and consider
+\[
+ L_d=\ker(F_\infty\to\mathbb Z_d),\qquad Q_s=\ker(F_\infty\to\mathbb Z_s^{*\infty}),
+\]
+where the first map sends every letter to $1$, and the second sends each letter to the generator of its own factor.
+
+\begin{introthm}
+Among the easy liberations of $K_N$ with support period $d$, the smallest diagonal torus is given by $M=[L_d,L_d]$. Among those with normal entries and entry period $s$, the smallest diagonal torus is given by $M=[Q_s,Q_s]$. For every $s\geq2$ there are relabeling invariant normal subgroups of $F_\infty$ inside $[Q_s,Q_s]$ which cannot occur at this entry period.
+\end{introthm}
+
+We characterize all the possible $M$ in both cases. To compare the 2 periods for an arbitrary liberation, we compute the entry period after imposing normality. The diagonal torus is unchanged by this operation.
+
+\begin{introthm}
+Let $K_N\subset G_N\subset K_N^{++}$ be easy, of support period $d\ne1$, and put $J_N=G_N\cap K_N^+$. The entry period of $J_N$ is either $0$ or $1$. In the first case $d=0$ and the diagonal torus is free. In the second case we have
+\[
+ J_N=\widehat{\Gamma}_N\rtimes S_N
+\]
+with $S_N$ permuting the marked generators of $\Gamma_N$.
+\end{introthm}
+
+We now return to free complexification. Write $\Gamma=F_\infty/M$ and $\bar g$ for the image of $g\in F_\infty$ in $\Gamma$. Let $z$ generate an additional free copy of $\mathbb Z$.
+
+\begin{introthm}
+An easy quantum group $K_N\subset G_N\subset K_N^{++}$ is a free complexification precisely when the map
+\[
+ \eta:F_\infty\to\Gamma*\mathbb Z,\qquad a\to \bar a z
+\]
+satisfies $\eta(g)=\bar g$ on $M$, on all $H_a$ and on all $E_{ab}$. This implies support period zero. The converse fails even for $B_N(0)$.
+\end{introthm}
+
+We also construct quantum groups having the same 2 periods, diagonal torus and commutations between translated supports. With normal entries we obtain strictly decreasing sequences separated in dimension $4$. For each support period $d\geq2$ we obtain quantum groups indexed by positive integers, with inclusion given by divisibility already in dimension $3$.
+
+Let us now turn to the geometry of the spheres associated to these liberations. The torus alone will not suffice. For instance, all the upper endpoints $R_N(d)$ have the same free diagonal torus. How can we distinguish their actions?
+
+Let the radii vary, and consider the coordinates
+\[
+ x_i=\sum_j u_{ij}r_j,\qquad 0\leq r_1\leq\ldots\leq r_N,\qquad \sum_j r_j^2=1 .
+\]
+They give the smallest $G_N$-invariant sphere $S_{\min}(G_N)$ containing the classical sphere. At equal radii we obtain the diagonal torus. When the radii are positive and distinct, the spectral projections of $x_ix_i^*$ give back the whole matrix $u$.
+
+There is also a sphere $S_{\max}(G_N)$ defined by equations. In the contraction of a partition we replace each block of size $2k$ by the power sum $\sum_i(x_ix_i^*)^k$. For pairings this gives the right hand side $1$ used in \cite{iso}. We use the affine unitary convention for quantum isometries, writing $G^+(S,T)$ when a torus $T$ on the sphere is to be preserved as well.
+
+\begin{introthm}
+Let $K_N\subset G_N\subset K_N^{++}$ be easy. For every $G_N$-invariant sphere $S_{\min}(G_N)\subset S\subset S_{\max}(G_N)$ we have
+\[
+ T(S)=\widehat{\Gamma}_N,\qquad G^+(S,T(S))=G_N,\qquad
+ G^+(S)=
+ \begin{cases}
+ G_N&\text{if }G_N\ne K_N,\\
+ U_N&\text{if }G_N=K_N,
+ \end{cases}
+\]
+where $T(S)$ is obtained by making all coordinates $1/\sqrt N$ times unitaries.
+\end{introthm}
+
+Thus we can recover all the liberations under consideration, including $K_N^{++}$. We can also read the 2 periods directly on the spheres. Write $t_i=x_i x_i^*$.
+
+\begin{introthm}
+For any sphere as above and $m\geq1$ we have
+\[
+ [x_i^m,t_i]=0\text{ for all }i\quad\Longleftrightarrow\quad d\mid m .
+\]
+For normal entries and $N\geq3$ we have in addition
+\[
+ [x_i^m,t_j]=0\text{ for all }i,j\quad\Longleftrightarrow\quad s\mid m ,
+\]
+where $0$ divides no positive integer.
+\end{introthm}
+
+The 2 tests concern the radius of the moving coordinate itself and all the radii, respectively. They allow us to compare the normality assumption in \cite{pc} with the absence of finite periods greater than $1$.
+
+Finally we compute the quantum isometries of 2 series of tori with noncentral supports. Write $Q_{sN}=\ker(F_N\to\mathbb Z_s^{*N})$ and put
+\[
+ \Phi_{sN}=\langle g_1,\ldots,g_N\mid [g_i^s,g_j^s]=1\rangle,\qquad
+ \Psi_{sN}=F_N/[Q_{sN},Q_{sN}] .
+\]
+Here the brackets on group elements denote group commutators. The second group requires all conjugates of the powers to commute as well.
+
+\begin{introthm}
+For $s\geq2$ we have
+\[
+ G^+(\widehat\Phi_{sN})=\{u\in K_N^+\mid [u_{ij}^s,u_{kl}^s]=0\},\qquad
+ G^+(\widehat\Psi_{sN})=B'_N(s),
+\]
+where $B'_N(s)$ is the smallest easy quantum group with normal entries and entry period $s$. For $N\geq3$ the isometry group in each case strictly contains $\widehat\Gamma\rtimes S_N$ for the corresponding group $\Gamma$, although every sequence of permutations preserving the relations by height is constant.
+\end{introthm}
+
+This answers one aspect of the question at the end of \cite{iso}. The test by permutations can miss extra quantum isometries even when the supports commute with one another. The distinction here is that they need not be central.
+
+The paper is organized as follows. In Sections 1--3 we discuss the 2 supports, the classification parameters and the homogeneous space of the diagonal torus. In Sections 4--5 we determine which parameters occur and study the support period. Sections 6--7 deal with normal entries and the entry period. In Sections 8--9 we discuss intersections, free complexification and examples in small dimensions. In Sections 10--11 we construct the spheres and compute their quantum isometry groups and projective spaces. In Section 12 we study the periods on the spheres and the quantum isometries of the tori.
+
+\medskip
+
+{\em Acknowledgements.} We would like to thank Claude for a useful report on this paper.
+
+\section{The full reflection group}
+
+Let $(G,u)$ be a compact matrix quantum group in the sense of Woronowicz \cite{wor}. The fundamental matrix of the free unitary group $U_N^+$ of Wang \cite{wang} is a biunitary, meaning that $u=(u_{ij})$ and $\bar u=(u_{ij}^*)$ are unitary. A scalar partial isometry is zero or has modulus one. Thus requiring all entries of a classical unitary matrix to be partial isometries gives precisely $K_N$.
+
+\begin{defn}
+We write $K_N^{++}$ for the quantum subgroup of $U_N^+$ obtained by imposing
+\[
+ u_{ij}u_{ij}^*u_{ij}=u_{ij}
+\]
+on all the entries. Imposing also $u_{ij}u_{ij}^*=u_{ij}^*u_{ij}$ gives $K_N^+$.
+\end{defn}
+
+Write $H_N^+$ for the free hyperoctahedral group, with self-adjoint partial isometries as entries. Recall that $H_N^+=\mathbb Z_2\wr_* S_N^+$, see \cite{bv}. For the relation between free wreath products and subfactor theory, see Tarrago and Wahl \cite{twahl}.
+
+The free complexification of $H_N^+$ was denoted by $K_N^+$ in \cite{free}, see also Tarrago and Weber \cite{twq}. Here $K_N^+$ uses the normal partial isometries of \cite{bv}. We have $K_N^{++}=G^+(\widehat F_N)$, as studied in \cite{iso}. For a fundamental matrix $w$ of $G$ the free complexification $\tilde G$ is generated by the entries of $zw$ in the free product with $C(\mathbb T)$, where $z$ is the circle generator \cite{free}.
+
+\begin{prop}\label{complex}
+We have $K_N^{++}=\tilde K_N^+=\tilde H_N^+$ with the indicated fundamental representations.
+\end{prop}
+\begin{proof}
+Multiplication on the left by $z$ preserves the partial isometry relations and biunitarity, so both complexifications are contained in $K_N^{++}$. Conversely let $x$ be any biunitary with partial isometries as entries. In the algebra of $2$ by $2$ matrices over its coefficient algebra put
+\[
+ Z=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ w_{ij}=\begin{pmatrix}0&x_{ij}^*\\x_{ij}&0\end{pmatrix}.
+\]
+The entries of $w$ are self-adjoint partial isometries. The matrix $w$ is unitary since multiplication by $Z$ on each row gives the direct sum of $x$ and $\bar x$. Thus $w$ represents $H_N^+$ and hence $K_N^+$. Sending $z$ to $Z$ and the fundamental entries to $w_{ij}$ gives the entries of $x\oplus\bar x$ on the complexification. Compression to the first summand gives a representation with matrix $x$, proving universality.
+\end{proof}
+
+We recall the language of easiness \cite{bs,twq,tw}. A string $s=a_1^{e_1}\ldots a_n^{e_n}$, with $e_t=\pm1$, specifies a partition of a row of signed legs, equal names giving the blocks. Distinct blocks have distinct names. Write $s^*$ for the reverse with signs changed. The value in the free group is denoted by $[s]$. Thus $aa^{-1}$ and $a^{-1}a$ are different strings with the same value.
+
+Put $u^+=u$, $u^-=\bar u$ and $U^s=u^{e_1}\otimes\ldots\otimes u^{e_n}$. On an individual entry a minus sign means taking the adjoint. For a multi-index $i=(i_1,\ldots,i_n)$ let $\delta_s(i)$ be one when $i$ is constant on blocks and zero otherwise. The partition vector and its fixed vector equation are
+\[
+ \xi_s=\sum_i\delta_s(i)e_{i_1}\otimes\ldots\otimes e_{i_n},\qquad
+ \sum_{j:\,\delta_s(j)=1}U^s_{ij}=\delta_s(i)1 .
+\]
+Moving an upper leg downstairs changes its sign. An easy quantum group $G_N$ is given by the same category in all dimensions, the fixed spaces being spanned by the corresponding partition vectors. We use closure under tensor product, composition, adjoint and rotation. By Woronowicz's Tannakian duality \cite{wor2} a list of fixed vector relations gives the category it generates, with the duality pairs understood. For any fixed row the partition vectors are independent in sufficiently large dimension, by evaluating at all equality patterns of indices and using triangularity for refinement. Thus we can test membership in a category by fixed vectors in all dimensions.
+
+We recall the endpoint categories. The 2 noncrossing cases below are $\mathcal H_{loc}(0,0)$ and $\mathcal H'_{loc}$ in the classification of Tarrago and Weber \cite{tw}.
+
+\begin{prop}\label{ends}
+The categories of $K_N,K_N^+,K_N^{++}$ consist respectively of all balanced partitions, the balanced noncrossing partitions and the noncrossing partitions with even blocks alternating in sign on each block. Balance means zero exponent sum on each block.
+\end{prop}
+\begin{proof}
+Classically invariance under the diagonal torus forces balance by assigning distinct indices to the blocks. Conversely balance gives invariance under phases and the sums are invariant under permutations. The balanced vectors include the ordinary flips after rotation and thus impose commutativity.
+
+For partial isometries both matrices of supports are magic, since the projections in each row or column sum to one by biunitarity. In an alternating interval block, the product with constant input vanishes unless the outputs agree, by orthogonality down a column, and otherwise gives the corresponding support. Summing gives one. Removing interval blocks proves invariance in the alternating noncrossing case. For normal entries the same argument works on every balanced interval block.
+
+Conversely the one-block vector $+-+-$ gives the partial isometry relation by rotation to the map $e_i\to e_i\otimes e_i\otimes e_i$. For normality add the one-block vector $++--$. Its constant output equation gives
+\[
+ \sum_j u_{ij}^2(u_{ij}^*)^2=1 .
+\]
+The summands are bounded above by $u_{ij}u_{ij}^*$ with the same sum, so $x(1-xx^*)x^*=0$ for each entry $x$. This gives $x^*x\leq xx^*$, and equality follows by summing along the row. The 3 stated collections are categories. For the alternating one, contracting neighboring opposite signs either deletes 2 consecutive legs of a block or splices 2 alternating cycles at opposite signs, preserving alternation. Together with tensor product, rotation and adjoint these contractions suffice for composition. The descriptions follow by duality.
+\end{proof}
+
+The absence of intermediate easy quantum groups on the upper side of $K_N^+$ follows from the same classification \cite{tw}. Here is a short direct proof.
+
+\begin{thm}\label{upper}
+There is no intermediate easy quantum group $K_N^+\subset G_N\subset K_N^{++}$.
+\end{thm}
+\begin{proof}
+Every partition of the category is balanced and noncrossing. If a block fails to alternate, choose 2 consecutive visits with the same sign. The intervening interval consists of entire blocks, by noncrossing. Erase it by contracting successive neighboring opposite signs, possible since its total charge is zero. We have obtained 2 adjacent legs of the same block with the same sign. Rotate the complement upstairs, obtaining a map $T$. The partition of $TT^*$ is the one-block map imposing equality on these 2 legs, since their block must meet the complement by balance. Rotating back gives the block $++--$ up to rotation and sign reversal. Hence the entries are normal. If all blocks alternate we have the other endpoint by Proposition~\ref{ends}.
+\end{proof}
+
+We can now explain the title of the paper.
+
+\begin{thm}
+For any easy quantum group $G\subset U_N^+$ we have
+\[
+ G_{class}=K_N\quad\Longleftrightarrow\quad K_N\subset G\subset K_N^{++},
+\]
+where the classical version is taken in the given basis.
+\end{thm}
+\begin{proof}
+The reverse implication follows from $(K_N^{++})_{class}=K_N$. Conversely assume $G_{class}=K_N$. Every block of every partition is balanced. Indeed label the block by $1$ and all the others by $2$, and vary the first phase in $\mathbb T^N\subset G$. If all blocks were pairs, every partition vector would be fixed by $U_N$, contradicting $G_{class}=K_N$. Thus some block has size at least $4$.
+
+As explained in \cite{pc}, the category then contains the alternating $4$-block. Indeed, take a shortest partition having a block of size at least $4$ and choose $2$ adjacent legs of opposite signs. If they belong to different blocks, contracting them joins these blocks, leaving a block of size at least $4$ somewhere. Deleting a pair block has the same effect. Both possibilities contradict minimality. Thus our $2$ legs belong to the same block of size at least $4$. Rotating the remaining legs upstairs and composing with the adjoint gives the alternating $4$-block. By Proposition~\ref{ends} this gives $G\subset K_N^{++}$.
+\end{proof}
+
+For the connection with \cite{pc}, the interval considered here is exactly the reflection part of the full rank problem. Indeed by the rank and coefficient criteria there, for an easy quantum group in dimension $N\geq3$, irreducibility and classical rank $N$ give balanced blocks. The existence of a partial isometry among the unit-vector coefficients then distinguishes the reflection case from the pairing case. In the reflection case all coordinate entries are partial isometries. There is no assumption here about their normality or the commutation of their powers.
+
+\section{The 2 support matrices}
+
+Consider an arbitrary matrix satisfying the relations of $K_N^{++}$ over a $C^*$-algebra. We will need this generality for distinguishing quantum groups by concrete models. Recall that a magic matrix in the sense of Wang \cite{wang2} is a matrix of projections summing to one on each row and column.
+
+\begin{prop}\label{rows}
+The algebra $C(K_N^{++})$ is generated by a magic matrix $p$ and unitaries $v_1,\ldots,v_N$ with the sole further requirement that
+\[
+ q_{ij}=v_i^*p_{ij}v_i
+\]
+form a magic matrix. The original matrix is $u_{ij}=p_{ij}v_i$, and $v_i=\sum_j u_{ij}$.
+\end{prop}
+\begin{proof}
+Both matrices of supports are magic as already observed. Orthogonality in a row of $q$ gives $u_{ij}u_{ik}^*=0$ for $j\ne k$ and orthogonality in a row of $p$ gives $u_{ij}^*u_{ik}=0$. Thus the row sums are unitaries, and multiplication by a support on the appropriate side gives $p_{ij}v_i=u_{ij}=v_iq_{ij}$. Conversely $u$ is the product of the diagonal unitary of the $v_i$ with $q$, and $\bar u$ is the product of the diagonal unitary of the $v_i^*$ with $p$. Both are unitary and their entries are partial isometries.
+\end{proof}
+
+In particular the column sums of $q$ must be retained. They will hold automatically in the separating models, by using 2 rows with the same unitary.
+
+Write $P^+=p$, $P^-=q$. Then for either sign we have
+\[
+ u_{ij}^e=P_{ij}^e v_i^e=v_i^e P_{ij}^{-e}.
+\]
+Put $\chi(+)=0$, $\chi(-)=1$. Read a string as a path in $F_\infty$, starting at one. If $g_t$ is the prefix strictly before $a_t^{e_t}$, attach to this step the point
+\[
+ h_t=g_t a_t^{-\chi(e_t)}.
+\]
+Thus $h_t$ is the end of the edge from which the positive arrow starts, whatever the direction of travel.
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.75cm]
+\foreach \x/\l/\r/\e in {0/g/{ga}/a,5/{ga}/g/{a^{-1}}}{
+\draw[thick,->] (\x+.13,0)--node[above] {$\e$} (\x+2.87,0);
+\node[below=4pt] at (\x,0) {$\l$};
+\node[below=4pt] at (\x+3,0) {$\r$};}
+\foreach \x in {0,8}{\fill[magenta] (\x,0) circle (2.7pt);}
+\foreach \x in {3,5}{\fill[blue] (\x,0) circle (1.8pt);}
+\end{tikzpicture}
+\end{center}
+In the picture the marked point is $g$ on both readings. Given rows $a\to i_a$, denote by $v_g$ the resulting evaluation at the row sums. For outputs constant on blocks we obtain
+\[
+ U^s_{ij}=\left(\prod_t v_{h_t}p_{i_{a_t}j_t}v_{h_t}^*\right)v_s ,
+\]
+where the factors follow the order of the string. Indeed $u_{ij}^*=v_i^*p_{ij}$, which accounts for the shift on the negative steps.
+
+\begin{defn}\label{oriented}
+For $2$ occurrences $a^e,b^f$ let $X$ be the intervening string in cyclic order, excluding both endpoints. The word of this arc is
+\[
+ \Delta(a^e,X,b^f)=a^{\chi(-e)}[X]b^{-\chi(f)} .
+\]
+When the occurrences are consecutive visits to the same letter $a$, we call this the gap word at $a$.
+\end{defn}
+
+For example, the 4 possibilities are
+\[
+\begin{array}{c|cc}
+ & b & b^{-1}\\ \hline
+ a & a[X] & a[X]b^{-1}\\
+ a^{-1} & [X] & [X]b^{-1}
+\end{array}
+\]
+and the same table applies to gaps by setting $b=a$. In a linear reading the formula is $h_t^{-1}h_r$ for the 2 indicated positions $t<r$. In a cyclic reading we cut before the arc. After imposing $v_s=1$ all cuts give consistent comparisons.
+
+\begin{lem}\label{visits}
+Suppose $v_s=1$. The commutations $[p_{i_a j},v_\Delta]=0$ for all gap words at $a$ mean that the projections $v_{h_t}p_{i_a j}v_{h_t}^*$ coincide at all visits to $a$. When this holds at every letter, the test
+\[
+ [p_{i_a j},v_\Delta p_{i_b l} v_\Delta^*]=0
+\]
+for an arc from $a$ to $b$ is independent of the $2$ visits used.
+\end{lem}
+\begin{proof}
+Conjugate the comparison of the 2 projections by $v_{h_t}^*$. This gives the indicated test for equality or commutation. Changing the cut conjugates all projections simultaneously, since the total product is one.
+\end{proof}
+
+The remaining issue is to obtain these relations from a single fixed vector. In particular we cannot assume that a product contributing to the fixed vector equation is a product of commuting projections.
+
+For an interval $X$ of a cyclic row call a block through if it meets both $X$ and its complement. Give the blocks in $X$ arbitrary constant outputs and prescribe inputs $t$ on its through blocks. Denote by $W_X(t)$ the sum of the ordered products of the entries with these outputs and inputs, summing over one input per remaining block. For the empty interval take $W_X=1$.
+
+\begin{lem}\label{local}
+If $\xi_s$ is fixed, for any gap $a^e X a^f$ we have
+\[
+ P_{rj}^{-e} W_X(t)=W_X(t)P_{rj}^{f}
+\]
+for every $r,j$ and every assignment in $X$.
+\end{lem}
+\begin{proof}
+For a cyclic interval $J$ rotate its complement upstairs. The resulting map $T$ intertwines, by the 2 unitarity relations. Its range is spanned by the vectors obtained by prescribing the through inputs and summing over inputs of the blocks internal to $J$. Indeed each compatible multi-index upstairs gives one such vector, and every prescription occurs. Thus $U^J$ applied to each vector has vanishing coefficients at outputs nonconstant on a block of $J$. This argument uses only the duality maps and works also for a numerical model over a $C^*$-algebra.
+
+Take $J=a^e X a^f$ with different outputs $r,k$ at its ends. The through blocks of $X$ are exactly those of $J$ other than possibly $a$. Consequently we get
+\[
+ u_{rj}^e W_X(t)u_{kj}^f=0
+\]
+for each $j$ if $a$ is through and after summing in $j$ otherwise. In the latter case multiply on the left by $P_{rj}^e$ to isolate the term. Multiplication by the adjoints of the end factors gives $P_{rj}^{-e}W_X(t)P_{kj}^f=0$ for $r\ne k$. Sum over $k$ using the column of $P^f$, then over the first index using the column of $P^{-e}$. Both sides of the claimed identity equal $P_{rj}^{-e}W_X(t)P_{rj}^f$.
+\end{proof}
+
+For consecutive equal signs with empty intervening interval this identity gives $p=q$. In general we must keep the 2 signs separate.
+
+\begin{lem}\label{erase}
+Let $J$ be a linear interval with outputs constant on blocks. Prescribe inputs at any selection of positions on through blocks of $J$. If the identities of Lemma~\ref{local} hold for all gaps contained with their endpoints in $J$, summing over independent inputs at the unprescribed positions gives the same answer as requiring constant inputs on each block.
+\end{lem}
+\begin{proof}
+Starting with independent inputs, impose equality between successive visits to a letter in increasing order of gap length. At the step $a^e X a^f$ fix all inputs outside $X$, including the 2 ends. All equalities between consecutive visits inside $X$ already hold. No block entirely in $X$ can have a prescribed input or be tied to the exterior. Each other block meeting $X$ has a common input there, either already determined or still free. Thus the middle sum is a sum of $W_X(t)$, or zero for inconsistent prescriptions. For different end inputs $j,l$ we have
+\[
+ u_{rj}^e W_X(t)u_{rl}^f
+ =u_{rj}^e W_X(t)P_{rj}^f P_{rl}^f u_{rl}^f=0
+\]
+by Lemma~\ref{local}. Imposing the equality leaves the sum unchanged, proving the result.
+\end{proof}
+
+For later use let us spell out the independent sum. Without prescriptions it is $v_J$. Prescribe instead the inputs $l_1,\ldots,l_m$ at positions $t_1<\ldots<t_m$ in $J$. Then it is
+\[
+ \left(\prod_{\nu=1}^m v_{h_{t_\nu}}p_{i_{a_{t_\nu}}l_\nu}v_{h_{t_\nu}}^*\right)v_J ,
+\]
+where the marked points are measured from the beginning of $J$. In particular, prescribing a single position on each through block suffices to compute $W_J(t)$.
+
+2 different letters cross when the row contains $a,b,a,b$ in cyclic order. Equivalently some gap at $a$ has $b$ through. This is precisely where a second projection has to be retained in the sum.
+
+Here is an example of the 2 readings, with signs omitted. The shaded interval is a gap at $a$. Both $b$ and $c$ are through in this interval.
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=.64cm]
+\fill[magenta!9,rounded corners] (.52,-.37) rectangle (4.48,2.52);
+\draw[very thick,magenta] (0,.28)--(0,2.25)--(5,2.25)--(5,.28);
+\draw[thick,blue] (2,.28)--(2,1.58)--(6,1.58)--(6,.28) (4,.28)--(4,1.58);
+\draw[thick,brown] (1,.28)--(1,.95)--(7,.95)--(7,.28) (3,.28)--(3,.95);
+\foreach \x/\l in {0/a,1/c,2/b,3/c,4/b,5/a,6/b,7/c}
+\node at (\x,0) {$\l$};
+\draw[<->,blue] (0,-.55)--node[below] {first $b$} (2,-.55);
+\draw[<->,magenta] (0,-1.45)--node[below] {gap at $a$} (5,-1.45);
+\end{tikzpicture}
+\end{center}
+For the crossing with $b$ the short reading consists of the first $c$, whereas the long reading to the last $b$ includes a second occurrence of $a$. The signs at the 2 ends of each arc enter the word through Definition~\ref{oriented}.
+
+\begin{thm}\label{master}
+For a biunitary with partial isometries as entries the vector $\xi_s$ is fixed if and only if for every choice of rows and columns the following conditions hold.
+\begin{enumerate}
+\item We have $v_s=1$.
+\item For every gap word $\Delta$ at $a$ we have $[p_{i_a j},v_\Delta]=0$.
+\item For every arc word $\Delta$ from $a$ to $b$ with $a,b$ crossing we have $[p_{i_a j},v_\Delta p_{i_b l}v_\Delta^*]=0$.
+\end{enumerate}
+In the last test it suffices to read up to the first occurrence of each through letter of each gap.
+\end{thm}
+\begin{proof}
+If the vector is fixed, apply Lemma~\ref{erase} to the whole row. At compatible outputs the sum is $v_s$, proving the first condition. In a gap $a^e X a^f$ sum the identity of Lemma~\ref{local} over $t$. Lemma~\ref{erase} gives
+\[
+ P_{i_a j}^{-e} v_X=v_X P_{i_a j}^f ,
+\]
+which is the second condition. Now keep input $l$ at the first occurrence of a through $b$ in $X=Y b^k Z$. Summing over the other through inputs gives in place of $v_X$ the expression
+\[
+ v_Y P_{i_b l}^k v_Y^* v_X .
+\]
+Cancel the last factor using the preceding identity. This gives commutation of $P_{i_a j}^{-e}$ with $v_Y P_{i_b l}^k v_Y^*$, precisely the third test after conjugation. Lemma~\ref{visits} gives all arcs.
+
+Conversely prove the identity of Lemma~\ref{local} by induction on the length of $X$. For the empty interval it is the second condition. For longer intervals Lemma~\ref{erase} applies inside $X$ by induction. Prescribing one input at the first occurrence of each through letter gives
+\[
+ W_X(t)=\left(\prod_{b} v_{Y_b}P_{i_b t_b}^{k_b}v_{Y_b}^*\right)v_X ,
+\]
+with prefixes $Y_b$ and signs $k_b$ at these occurrences, in their original order. Each displayed projection factor commutes with $P_{rj}^{-e}$ by the third test, taking $i_a=r$. This choice is free since $a$ is absent from $X$. The last factor satisfies the required identity by the second test. This proves the induction.
+
+Apply Lemma~\ref{erase} once more to the whole row. Each compatible output has coefficient $v_s=1$. By unitarity the sum of the squares $z_i^*z_i$ of all coefficients is $\|\xi_s\|^2 1$, already accounted for by these outputs. Positivity gives zero at every incompatible output.
+\end{proof}
+
+We give a numerical illustration for both choices concerning normality. On $\mathbb C^3$ let $s,t$ be the permutation matrices of $(12),(23)$, put $z=st$, $e=e_{11}$, and write $r_x=(1+x)/2$ for a reflection $x$. Use 2 magic blocks with first rows $(p,1-p),(r,1-r)$ and the 4 row unitaries listed below. Both support matrices are magic by direct conjugation. In the first 4 models the supports agree. In the last 4 they differ. Here are the numbers of first failures of the 3 tests and the numbers of fixed vectors for the $9170$ balanced signed partitions on $8$ legs.
+\begin{center}
+\begin{tabular}{ccc rrrr}
+\toprule
+$p$ & $r$ & Row sums & Word & Gap & Crossing & Fixed\\
+\midrule
+$1$ & $1$ & $s,t,z,1$ & $6772$ & $0$ & $0$ & $2398$\\
+$e$ & $1$ & $1,1,z,1$ & $0$ & $7708$ & $0$ & $1462$\\
+$r_s$ & $r_t$ & $1,1,1,1$ & $0$ & $0$ & $7740$ & $1430$\\
+$r_s$ & $r_t$ & $s,1,t,1$ & $6244$ & $1424$ & $72$ & $1430$\\
+\midrule
+$e$ & $1$ & $z,z,z,z$ & $0$ & $8424$ & $0$ & $746$\\
+$e$ & $1$ & $z,z,t,1$ & $6756$ & $1908$ & $0$ & $506$\\
+$r_s$ & $r_t$ & $z,z,z,z$ & $0$ & $8424$ & $248$ & $498$\\
+$r_s$ & $r_t$ & $z,sz,s,ts$ & $6772$ & $1892$ & $6$ & $500$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{rows.py} independently computes the original fixed vector sum and the 3 tests using integer arithmetic. The answers agree on each of the $9510$ balanced signed partitions of positive length through $8$ legs in each of these 8 models.
+
+\section{Triples and diagonal tori}
+
+We pass from one equation to an arbitrary list. In doing so we must allow words coming from different partitions to be multiplied. For example, if the gaps at $a$ of 2 partitions have readings $g,h$, then $v_{gh^{-1}}$ commutes with the projections of this row as well. If a crossing arc starts at $a$ we can therefore multiply its reading on the left by $gh^{-1}$. These 2 operations lead respectively to subgroups and double cosets. Let $I$ be the countable alphabet of the free group $F_\infty$. A relabeling is an endomorphism $\theta$ of $F_\infty$ induced by a map of the alphabet to itself fixing all but finitely many letters. Different letters can be identified. We always read a word before applying a relabeling.
+
+\begin{defn}\label{data}
+A triple consists of a normal subgroup $M\triangleleft F_\infty$ contained in $[F_\infty,F_\infty]$, subgroups $M\subset H_a\leq F_\infty$ and subsets $E_{ab}$ of $F_\infty$ with
+\[
+ H_aE_{ab}H_b=E_{ab},\qquad E_{ba}=E_{ab}^{-1},\qquad H_a\subset E_{aa}.
+\]
+We require $\theta(M)\subset M$, $\theta(H_a)\subset H_{\theta(a)}$ and $\theta(E_{ab})\subset E_{\theta(a)\theta(b)}$ for every relabeling.
+\end{defn}
+
+Inside $K_N^{++}$ the relations of a triple are $v_g=1$ for $g\in M$, commutation of $v_g$ with $p_{i_a j}$ for $g\in H_a$ and commutation of $p_{i_a j}$ with $v_g p_{i_b l} v_g^*$ for $g\in E_{ab}$. We impose these relations for all assignments of the letters to rows. For an arbitrary triple this gives a universal algebra. The question of which triples give easy quantum groups will be treated separately.
+
+\begin{prop}\label{compute}
+Given any list of balanced strings, form the following triple.
+\begin{enumerate}
+\item Normally generate $M$ by all readings of the strings, allowing relabelings.
+\item Generate $H_a$ over $M$ by all gap words with marked letter sent to $a$.
+\item Take for $E_{ab}$ the union of the double cosets $H_a g H_b$ of all crossing arc words with endpoints sent to $a,b$. Include inverses with reversed endpoints and add $H_a$ to $E_{aa}$.
+\end{enumerate}
+Then the fixed vector relations of the list and the relations of this triple give the same algebra in each dimension.
+\end{prop}
+\begin{proof}
+The tests of Theorem~\ref{master} hold after all relabelings. For a given matrix the words acting trivially form a normal subgroup, and the words fixing the projections at a specified row by conjugation form a subgroup containing it. In a commutation between 2 translates we can multiply the comparing word on the left and right by the corresponding stabilizers. Conjugation gives the inverse rule, and projections of one row commute. This proves all closure rules, which preserve balance for the first parameter. Conversely the relations imposed include the 3 tests of each original string.
+\end{proof}
+
+We call a balanced string allowed by a triple if its reading belongs to $M$, its gap words belong to their $H_a$ and its crossing arc words to their $E_{ab}$. Once the first 2 conditions hold the words for any one ordered pair of crossing blocks give the same double coset. Indeed modulo $M$ the marked points of a letter $a$ all lie in one left coset of $H_a/M$, by the gap conditions.
+
+For exactness of these parameters we use a group generated by reflections, as in the partial commutation constructions of Speicher and Weber \cite{sw} and the separation arguments of \cite{pc,crossing}. Put $\Gamma=F_\infty/M$ and denote images in $\Gamma$ by bars. On a finite set $J$ of letters make the graph with vertices
+\[
+ \coprod_{a\in J}\Gamma/\bar H_a .
+\]
+Join different vertices $(a,g\bar H_a)$ and $(b,h\bar H_b)$ when $g^{-1}h\in\bar E_{ab}$. This is independent of representatives, symmetric and invariant under left translation. Equal vertices are regarded as compatible, as are adjacent vertices.
+
+\begin{lem}\label{model}
+The universal algebra of a triple has a representation in matrix size $2|J|$ distinguishing every failed word, stabilizer or commutation test on the letters of $J$, including the marked letters.
+\end{lem}
+\begin{proof}
+Let $W$ be the right-angled Coxeter group with one involution $s_z$ per vertex and commutations along the edges. Use the algebra $C^*(W\rtimes\Gamma)$, with the canonical unitaries $\lambda_g$ for $g\in\Gamma$. Put $Q_z=(1+s_z)/2$. Then
+\[
+ \lambda_g Q_z\lambda_g^*=Q_{gz}.
+\]
+Distinct vertices give distinct projections by the characters of $W$. 2 different nonadjacent vertices give noncommuting projections, by retracting $W$ onto the free product of the 2 groups of order $2$. These distinctions persist in the semidirect product, as seen in the regular representation.
+
+For each $a\in J$ use 2 rows with the same unitary $\lambda_{\bar a}$ and give $p$ the diagonal block
+\[
+ \begin{pmatrix}Q_{o_a}&1-Q_{o_a}\\1-Q_{o_a}&Q_{o_a}\end{pmatrix},
+ \qquad o_a=(a,\bar H_a).
+\]
+Off these blocks put zeros. The matrix $q$ has the same form with $o_a$ replaced by $\bar a^{-1}o_a$, and is therefore magic. The 2 vertices need not agree. This is precisely where allowing different supports enters the model.
+
+Any assignment of the letters to rows induces a relabeling by their types. The relations of $M$ hold in $\Gamma$, those of $H_a$ follow from the stabilizers of the base vertices, and those of $E_{ab}$ follow from compatibility. Replacing projections by their complements does not affect the tests.
+
+Conversely use the first row of each type and its diagonal projection. A word outside $M$ is nontrivial in $\Gamma$. A word outside $H_a$ moves $o_a$. For $g\notin E_{ab}$ the vertices $o_a,\bar g o_b$ are different and nonadjacent, since coincidence would require $a=b$ and $g\in H_a$. This proves all 3 assertions.
+\end{proof}
+
+We can now prove Theorem A from the introduction.
+
+\begin{thm}\label{exact}
+An easy quantum group $K_N\subset G_N\subset K_N^{++}$ is determined by the universal row relations of its triple $(M,H,E)$. The triple is computed from any defining list by Proposition~\ref{compute}, the category consists of the allowed strings, and inclusion of quantum groups is equivalent to reverse inclusion of triples.
+\end{thm}
+\begin{proof}
+Proposition~\ref{compute} gives the presentation. Lemma~\ref{model} shows that the universal tests recover exactly its 3 parameters. Theorem~\ref{master} and independence in large dimension identify the category. The order follows in one direction from the universal tests and in the other from the presentation.
+\end{proof}
+
+In particular, for a partition with $m$ blocks a failed test is visible already in dimension $2m$. In higher dimensions one can append $1\times1$ diagonal matrix blocks with support one and row sum equal to a row sum already used. This observation concerns the dimension of the fundamental matrix. The representation algebra of Lemma~\ref{model} may be infinite dimensional.
+
+The diagonal torus is the subgroup obtained by imposing $u_{ij}=0$ for $i\ne j$. We retain the marked generators, as in \cite{iso}. For the first $N$ letters $a_i$ of $I$ we use $F_N=\langle a_1,\ldots,a_N\rangle$. Passing to the diagonal gives $p_{ij}=q_{ij}=\delta_{ij}$ and $u_{ii}=v_i$. Thus the stabilizer and commutation parameters disappear.
+
+\begin{prop}\label{torus}
+The diagonal torus is $\widehat{\Gamma}_N$, where
+\[
+ \Gamma_N=F_N/(F_N\cap M).
+\]
+The row sums generate a copy of the full group algebra $C^*(\Gamma_N)$ inside $C(G_N)$.
+\end{prop}
+\begin{proof}
+Only the relations of $M$ remain, evaluated on the $N$ generators. Each such value belongs to $F_N\cap M$ by relabeling, and every element of the intersection occurs by the identity assignment. The relations already hold on the row sums, so sending the diagonal generators to the row sums splits the quotient as a $C^*$-algebra map.
+\end{proof}
+
+Write $g_i$ for the image of $a_i$ in $\Gamma_N$ and $v_g$ for the image of $g\in\Gamma_N$ in the copy of the group algebra just obtained. For the torus quotient map $\pi$ the left translation map $\alpha=(\pi\otimes id)\Delta$ satisfies
+\[
+ \alpha(u_{ij})=g_i\otimes u_{ij},\qquad
+ \alpha(v_i)=g_i\otimes v_i,\qquad
+ \alpha(p_{ij})=1\otimes p_{ij}.
+\]
+It is important here to use translation on the left. On the right the degree of $u_{ij}$ is $g_j$, which varies along the row.
+
+\begin{defn}
+We use the left coset space $X_N=\widehat{\Gamma}_N\backslash G_N$ with algebra
+\[
+ C(X_N)=\{x\in C(G_N)\mid \alpha(x)=1\otimes x\}.
+\]
+We write $p_{ij}(g)=v_g p_{ij}v_g^*$ for the translated projections, for $g\in\Gamma_N$.
+\end{defn}
+
+In particular $p_{ij}(1)=p_{ij}$ and $p_{ij}(g_i^{-1})=q_{ij}$. Thus we obtain $p$ at the identity, and $q$ by translating each row of $p$ separately.
+
+\begin{prop}\label{cosets}
+We have $C(X_N)=C^*(p_{ij}(g)\mid i,j,\ g\in\Gamma_N)$. Conjugation by $v_h$ acts on these generators by
+\[
+ p_{ij}(g)\to p_{ij}(hg)
+\]
+for each $h\in\Gamma_N$.
+\end{prop}
+\begin{proof}
+Every displayed generator is fixed by $\alpha$. Conversely, in any product of entries and adjoints write $u_{ij}=p_{ij}v_i$ and move all the row unitaries to the right. The result is a product of translated projections times one $v_g$. Apply the expectation $(\tau\otimes id)\alpha$, where $\tau$ is the canonical group trace. This kills the terms with $g\ne1$, fixes those with $g=1$ and is the identity on the fixed algebra. Density proves the assertion. The action formula follows by multiplication of the row unitaries.
+\end{proof}
+
+We give all the relations on these generators. Write $H_i^{(N)}$ and $E_{ik}^{(N)}$ for the images in $\Gamma_N$ of $F_N\cap H_{a_i}$ and $F_N\cap E_{a_i a_k}$. The notation only refers to intersections and images of the parameters. In small dimension there can be further coincidences between the projections.
+
+\begin{thm}\label{homogeneous}
+The algebra of the homogeneous space $X_N$ is the universal $C^*$-algebra generated by projections $P_{ij}(g)$, for $g\in\Gamma_N$, with the following relations.
+\samepage
+\begin{enumerate}
+\item For every $g$ both matrices $(P_{ij}(g))_{ij}$ and $(P_{ij}(g g_i^{-1}))_{ij}$ are magic.
+\item We have $P_{ij}(gh)=P_{ij}(g)$ for all $h\in H_i^{(N)}$.
+\item We have $[P_{ij}(g),P_{kl}(h)]=0$ whenever $g^{-1}h\in E_{ik}^{(N)}$.
+\end{enumerate}
+The identification is given by $P_{ij}(g)\to p_{ij}(g)$.
+\end{thm}
+\begin{proof}
+Denote the universal algebra by $A$. The relations hold in $C(X_N)$ by conjugation of the 2 magic matrices and the defining relations of the triple. Thus we have a surjection $A\to C(X_N)$. Left translation of the parameter $g$ preserves all 3 conditions and defines an action of $\Gamma_N$ on $A$.
+
+In the full crossed product $A\rtimes\Gamma_N$ write $V_g$ for the canonical unitaries. The entries
+\[
+ U_{ij}=P_{ij}(1)V_{g_i}
+\]
+have range and initial projections $P_{ij}(1)$ and $P_{ij}(g_i^{-1})$. Thus they give a representation of $K_N^{++}$ by Proposition~\ref{rows}. Their row sums are $V_{g_i}$. Under any assignment of letters to rows, the assigned reading of a word in $M$ belongs to $M\cap F_N$ and the readings in $H_a,E_{ab}$ land in the indicated finite-alphabet sets. Indeed the assignment on the finitely many letters concerned extends to a relabeling. Hence $U$ satisfies the full presentation of Theorem~\ref{exact}.
+
+It follows that there is a map $C(G_N)\to A\rtimes\Gamma_N$ sending $u_{ij}$ to $U_{ij}$. Conversely the representation of $A$ by translated supports and the unitaries $v_g$ form a covariant pair. The 2 maps are inverse on $P_{ij}(1)$ and $V_{g_i}$, which generate the crossed product, and on the original entries. The canonical copy of $A$ in the full crossed product is faithful, as seen by the regular covariant representation attached to a faithful representation of $A$. This proves the claimed presentation.
+\end{proof}
+
+We can now prove Theorem B from the introduction.
+
+\begin{thm}\label{decomp}
+For every easy quantum group $K_N\subset G_N\subset K_N^{++}$ we have
+\[
+ C(G_N)\simeq C(\widehat{\Gamma}_N\backslash G_N)\rtimes\Gamma_N
+\]
+with the full crossed product for the action implemented by the row sums. The homogeneous spaces are classical in all dimensions exactly when $E_{ab}=F_\infty$ for every $a,b$.
+\end{thm}
+\begin{proof}
+The isomorphism was constructed in Theorem~\ref{homogeneous}. If all the $E_{ab}$ are full, all translated projections commute. Conversely commutativity of the fixed algebra in all dimensions implies each of the universal tests defining the sets $E_{ab}$, by Proposition~\ref{cosets} and Theorem~\ref{exact}.
+\end{proof}
+
+The row sums need not be group-like in $G_N$. In fact the coproduct takes the form
+\[
+ \Delta(v_i)=\sum_k u_{ik}\otimes v_k .
+\]
+Thus one must keep track of the fundamental matrix when using the crossed product to recover the quantum group.
+
+\begin{prop}\label{configs}
+When $E_{ab}=F_\infty$ for all $a,b$, the space $\widehat{\Gamma}_N\backslash G_N$ consists of the functions $\sigma:\Gamma_N\to S_N$ satisfying
+\[
+ \sigma(gh)(i)=\sigma(g)(i)\quad(h\in H_i^{(N)}),\qquad
+ i\to\sigma(g g_i^{-1})(i)\ \text{is a permutation}
+\]
+for every $g$. For normal entries the second requirement is automatic.
+\end{prop}
+\begin{proof}
+At a character the first magic matrix at $g$ is a permutation matrix. Use the convention that its one in row $i$ is at column $\sigma(g)(i)$. The stabilizers give the first equality and the second magic matrix gives the permutation requirement. Conversely each such function satisfies all relations of Theorem~\ref{homogeneous}. This identifies the spectrum with the stated closed subspace of the product $S_N^{\Gamma_N}$. When $g_i\in H_i^{(N)}$, the second permutation is just $\sigma(g)$.
+\end{proof}
+
+For $K_N$ itself $M=[F_\infty,F_\infty]$, all the stabilizers and commutation sets are full, and we recover $\mathbb T^N\backslash K_N=S_N$. We will see examples where the classical space of functions in Proposition~\ref{configs} is an infinite product of copies of $S_N$, and others where the values at different sites are constrained by a free product of cyclic groups.
+
+There is a real counterpart of the crossed product formula. Let $H_N=\mathbb Z_2^N\rtimes S_N$ be the group of signed permutations. The crossed products discussed in \cite{easy} for the group-theoretical case of Raum and Weber \cite{rwg} involve the classical permutation group. By keeping the whole homogeneous space we can drop the group-theoretical assumption.
+
+\begin{thm}\label{orthcross}
+For every orthogonal easy quantum group $H_N\subset H\subset H_N^+$, with diagonal subgroup $\widehat\Delta$, we have
+\[
+ C(H)=C(\widehat\Delta\backslash H)\rtimes\Delta
+\]
+as a full crossed product. The generators of $\Delta$ act by conjugation by the row sums $s_i=\sum_j u_{ij}$, which are symmetries.
+\end{thm}
+\begin{proof}
+The uncolored partitions defining $H$ have even blocks. Indeed label a chosen block by $1$ and the others by $2$, and change the sign of the first coordinate in $H_N$. Color each of these partitions in one fixed way with as many positive as negative legs on each block. Impose the resulting relations inside $K_N^+$, obtaining an easy quantum group $G$ containing $K_N$.
+
+The real version of $G$ is $H$. In fact self-adjointness forgets all the chosen signs, and the real version of $K_N^+$ is $H_N^+$. Since the entries are normal, self-adjointness is equivalent to imposing $v_i^2=1$ on the row sums. For the converse use $u_{ij}=p_{ij}v_i$ and $[p_{ij},v_i]=0$.
+
+Write $C(G)=A\rtimes_\alpha\Gamma$ as in Theorem~\ref{decomp} and let $L$ be the normal subgroup of $\Gamma$ generated by the $g_i^2$. Taking the diagonal quotient gives $\Delta=\Gamma/L$. Let $I\subset A$ be the closed ideal generated by the differences $\alpha_l(a)-a$ for $l\in L$, $a\in A$. Normality of $L$ makes $I$ invariant. The universal property now gives
+\[
+ C(H)=(A/I)\rtimes(\Gamma/L).
+\]
+Indeed a covariant representation with $v_i^2=1$ kills $I$ on the first factor and $L$ on the second, and conversely every covariant pair for the quotient lifts in this way.
+
+The diagonal coaction fixes $A/I$ pointwise and gives $s_i$ the degree of the image of $g_i$ in $\Delta$. Applying the canonical group trace as in Proposition~\ref{cosets} identifies the fixed algebra with $A/I$, as claimed.
+\end{proof}
+
+For instance in $H_N^+$ the fixed algebra contains the magic matrix $(u_{ij}^2)$. Sending $u$ to the fundamental magic matrix of $S_N^+$ gives a retraction onto $C(S_N^+)$ on this copy. Thus already for $N\geq4$ the space in the formula need not be classical.
+
+\section{Returns and diamonds}
+
+To describe the range of the classification we need 3 kinds of generators. A word relation can be read on a closed path. For a stabilizer we must compare 2 visits to a marked block, whereas for a commutation we must compare the visits to 2 different blocks. Thus a single reading in the free group can lead to several different pictures. The first are cyclically reduced relators. The others have an open path, marked at both ends. We explain why the same name on the path sometimes has to be copied and sometimes retained.
+
+For a letter $a$ and sign $s$ put $A_s=a^s a^{-s}$, and use $B_t=b^t b^{-t}$ for a second letter. The 2 orders in $A_s$ give the 2 different projections $P^s$. For a reduced word $w$ avoiding the indicated end letters, let $w_j$ be copies of its spelling. Occurrences of each letter $c$ of $w$ in copy $j$ have name $c_j$, subject to explicitly specified identifications. Names coming from different letters are always separate.
+
+\begin{defn}\label{paths}
+A return at $a$ and a diamond from $a$ to $b$, $a\ne b$, are respectively the strings
+\[
+ A_s\, w_0\, A_t\, w_1^*,\qquad
+ A_s\, w_0\, B_t\, w_1^*\, A_s\, w_2\, B_t\, w_3^* .
+\]
+In a return the $2$ copies of each letter are either separate or identified. In a diamond the permitted equality patterns for each letter, independently, are
+\[
+ 0|1|2|3,\qquad 03|12,\qquad 01|23,\qquad 0123 .
+\]
+We keep only balanced strings. The path word is $a^{\chi(s)}[w_0]a^{-\chi(t)}$ for a return and $a^{\chi(s)}[w_0]b^{-\chi(t)}$ for a diamond.
+\end{defn}
+
+The path word is exactly the gap or crossing reading between the indicated neutral pairs. The copy indexed by zero uses the original names. Empty paths and arbitrary choices of the 2 signs are allowed.
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=.61cm]
+\foreach \x/\l in {1.75/{w_0},5.25/{w_1^*},8.75/{w_2},12.25/{w_3^*}}{
+\fill[magenta!10,rounded corners] (\x-.71,-.47) rectangle (\x+.71,.47);
+\node at (\x,0) {$\l$};}
+\foreach \x/\c/\l/\h in {0/magenta/{A_s}/2.28,3.5/blue/{B_t}/1.48}{
+\draw[\c,very thick] (\x,\h)--(\x+7,\h);
+\foreach \y in {0,7}{
+\draw[thick,\c] (\x+\y,.44)--(\x+\y,\h);
+\node[\c] at (\x+\y,0) {$\l$};}}
+\end{tikzpicture}
+\end{center}
+We use the doubling operation of Raum and Weber \cite{rw} and Mang \cite{mang}. In a cyclic row choose an interval $J$, rotate its complement upstairs and compose the resulting map with its adjoint. The new row is $J J^*$ with the through blocks retaining their names across the 2 copies. Blocks internal to $J$ receive separate names on the 2 sides. At a seam we may join 2 neighboring legs of opposite signs, retaining both. Indeed the diagonal projection imposing equality on these legs is an alternating block of size $4$ after rotation. We do not use the corresponding join for equal signs.
+
+\begin{prop}\label{extract}
+Let $\mathcal C$ be a category in the interval.
+\begin{enumerate}
+\item Each full reading is conjugate in $F_\infty$ to a cyclically reduced reading in $\mathcal C$, possibly empty.
+\item Each gap word occurs as the path word of a return in $\mathcal C$.
+\item For every crossing of $a,b$ some arc word from $a$ to $b$ occurs as the path word of a diamond in $\mathcal C$.
+\end{enumerate}
+In the last $2$ statements the path between the end pairs can be taken freely reduced.
+\end{prop}
+\begin{proof}
+Erase adjacent inverse letters on the same block by the duality pair, including across the cyclic cut for the first assertion. This preserves the full reading up to conjugacy.
+
+For a gap $a^e X a^f$ double the indicated interval. If the end block was internal, join it to its copy at one seam. After rotation the result is
+\[
+ A_{-e}\,X_0\,A_f\,X_1^* .
+\]
+The 2 copies of a letter coincide exactly when it was through. The oriented path reading is the given gap word. Free cancellation inside $X$ can be performed simultaneously on both copies.
+
+For a crossing, choose a gap at $a$ with $b$ through and read to the first $b$ in it. The original string has the form
+\[
+ a^e\,X\,b^f\,Y\,a^k\,Z ,
+\]
+where $Z$ contains a $b$ and $X$ has neither $a$ nor $b$. Double from $a^e$ to $a^k$, joining the copies of $a$ at a seam if necessary. After rotation we have
+\[
+ A_{-e}\,X_0\, b^f\,Y_0\,A_k\,Y_3^*\, b^{-f}\,X_3^* .
+\]
+The displayed occurrences of $b$ belong to the same block since $b$ meets $Z$. Across the cut take the interval $b^{-f} X_3^* A_{-e} X_0 b^f$. Double again, joining the copies of $b$ at a seam if necessary. The other $A_k$ makes $a$ through. We get
+\[
+ A_{-e}\,X_0\,B_f\,X_1^*\,A_{-e}\,X_2\,B_f\,X_3^* .
+\]
+For a letter of $X$ the first doubling identifies copies $0,3$ precisely when it meets $Z$. The second doubling identifies $0,1$ and $3,2$ precisely when it meets $Y$. Thus the 4 cases of Definition~\ref{paths} are exactly the 4 possibilities. Simultaneous free reduction in all copies preserves the path word and the indicated pattern on the surviving letters.
+\end{proof}
+
+For example, when a letter meets $Z$ but misses $Y$, the first doubling retains its name and the second one makes a new copy. This accounts for $03|12$. Treating all 4 occurrences as one block would impose a further relation that the argument does not give.
+
+Here is a test of the parameters involving free groups and finite spellings. In particular no closure under operations on partitions is involved in the definition of the parameter space.
+
+Given a triple, follow a spelling in $\Gamma=F_\infty/M$. At a positive step from $g$ to $g\bar a$ record $(a,g\bar H_a)$ and at the reverse step record the same vertex. Use the graph of Section 3 with all the types occurring in the spelling.
+
+\begin{defn}\label{admit}
+Keep a spelling if it closes at one, repeated visits to each letter record the same vertex and vertices of interlacing letters are compatible. Here interlacing means that the visits contain $a,b,a,b$ cyclically. The triple is admissible under the following $3$ conditions.
+\begin{enumerate}
+\item $M$ is normally generated by the kept cyclically reduced words, with relabelings.
+\item Each $H_a$ is generated over $M$ by path words of kept returns, with the marked letter sent to $a$.
+\item Each $E_{ab}$ consists of the double cosets given by the path words of kept diamonds with ends sent to $a,b$, allowing inverse words with reversed ends, and including $H_a$ for $a=b$.
+\end{enumerate}
+In the last $2$ tests we use all reduced paths, the $2$ end signs and the choices of copies in Definition~\ref{paths}, before relabeling.
+\end{defn}
+
+Closure at one already implies balance, since $M\subset[F_\infty,F_\infty]$. The criterion on repeated visits is just the gap condition, by reading between their marked points. For a crossing the relative position of the 2 recorded vertices is the double coset of the arc word. Thus a spelling is kept exactly when it is allowed.
+
+\begin{thm}\label{classification}
+The easy quantum groups $K_N\subset G_N\subset K_N^{++}$ are in order reversing bijection with the admissible triples. A presentation for the quantum group associated to a triple is obtained by taking the $3$ lists in Definition~\ref{admit} as fixed vector equations inside $K_N^{++}$.
+\end{thm}
+\begin{proof}
+For an easy quantum group we know by Theorem~\ref{exact} that the kept spellings are precisely the members of its category. Compute the triple using the whole category. Proposition~\ref{extract} gives the first 2 generation conditions. For the third, one arc per crossing suffices since all the readings give the same double coset before relabeling, and hence land in the same double coset after relabeling.
+
+Conversely take the listed words, returns and diamonds. Their triple computed by Proposition~\ref{compute} is contained in the given triple, since they pass the tests. The cyclically reduced words give equality of the first parameters. The indicated gaps of the returns then give equality of the stabilizers, and the indicated arcs of the diamonds give equality of the last parameters. Theorem~\ref{exact} gives the assertions.
+\end{proof}
+
+With normal entries the shifts at the ends of the words can be suppressed since $a\in H_a$. This explains the simpler expressions available in that case. At the opposite extreme $K_N^{++}$ itself has $M=1$, $H_a=1$, with $E_{ab}=\emptyset$ for $a\ne b$ and $E_{aa}=\{1\}$, by starting with the empty list.
+
+\begin{prop}\label{decide}
+For finite defining lists with free diagonal torus, membership of a partition and equality of the corresponding quantum groups are decidable.
+\end{prop}
+\begin{proof}
+On the diagonal $p_{ij}=\delta_{ij}$ and only the word relations remain. Thus freeness in all dimensions means that all full readings are trivial in $F_\infty$. For a test with finite alphabet $J$ it suffices to compute the subgroups and double cosets using relabelings into $J$. Indeed retract all other letters to one of $J$, using only finitely many identifications in each expression. The empty test is immediate. The stabilizers are now finitely generated and each commutation test uses a finite union of double cosets of such subgroups.
+
+For completeness use the procedure of Benois \cite{benois}. Make loops for the subgroup generators and their inverses at a common state. For a double coset connect 2 such automata by a path spelling the middle word. Add empty transitions across paths consisting of a letter, any number of empty transitions and the inverse letter. Close under composition of empty transitions and repeat until stable. This terminates since there are finitely many states. Each added transition represents a word reducing to one and every successive cancellation can be performed by such a transition. Thus the automaton tests precisely the reduced representatives. Apply the 3 tests to a proposed string, and test the lists against each other for equality.
+\end{proof}
+
+The program \texttt{free.py} implements the finite-list procedure, retaining both signs in each gap and crossing reading. For instance it distinguishes the words $ab$ and $ba$ at the marked letter $a$ for the period $2$ example below.
+
+\section{The period of the supports}
+
+We now turn to the structure of the interval. We first ask how often conjugation by a row sum returns its own projections to their starting positions. This gives a period visible already in dimension $2$.
+
+\begin{defn}\label{period}
+For an easy quantum group $G_N$ in our interval put
+\[
+ D_N=\{m\in\mathbb Z\mid [v_i^m,p_{ij}]=0\text{ for all }i,j\},\qquad
+ \bigcap_N D_N=d\mathbb Z ,
+\]
+where $d\geq0$. We call $d$ the support period of $G_N$.
+\end{defn}
+
+This period differs from the period used in \cite{pc}. There one asks about powers of individual entries and commutation with supports in arbitrary rows. Here we use powers of row sums and the supports in that row. Thus the whole interval from $K_N$ to $K_N^+$ has support period one, including the cases distinguished in \cite{pc} by their powers of entries.
+
+Let $l:F_\infty\to\mathbb Z$ be the morphism taking every generator to $1$. The height at a step is $l(h_t)$, the lower of the 2 integer heights of its ends. The distance between 2 marked visits is the signed difference of their heights. In particular for a gap $a^e X a^f$ the distance is
+\[
+ D=l(\Delta)=\chi(-e)+l(X)-\chi(f).
+\]
+Since a balanced string has total height change zero, this formula works across any cut. The use of a color distance is related to that in the pairing classification of Mang and Weber \cite{mw1,mw2}. We use it on successive visits to arbitrary blocks.
+
+\begin{thm}\label{height}
+For any defining list the support period is the greatest common divisor of the gap distances in the list, with value zero if all vanish. We have $D_N=d\mathbb Z$, and
+\[
+ H_a\cap\langle a\rangle=\langle a^d\rangle
+\]
+for each letter $a$.
+\end{thm}
+\begin{proof}
+Identify all the letters in a gap word with $a$. The stabilizer relation gives $a^D\in H_a$. Conversely all generators of $H_a$ have degree divisible by the stated greatest common divisor, since the relators are balanced and relabeling preserves degree. This gives the formula for $H_a$ and the common period by Theorem~\ref{exact}.
+
+For fixed dimension let $z$ be the shift on $l^2(\mathbb Z_d)$ and let $e$ project onto the vector at zero, using $\mathbb Z_0=\mathbb Z$. Give every row the same unitary $z$ and take
+\[
+ p=\begin{pmatrix}e&1-e\\1-e&e\end{pmatrix}\oplus 1_{N-2}.
+\]
+The second matrix of supports is $z^*p z$ entrywise, hence magic. Every relator gives one, all gap words act by the identity shift and all translated projections are diagonal. The 3 tests therefore hold. Now $z^m$ commutes with $e$ exactly for $m\in d\mathbb Z$, giving the other inclusion.
+\end{proof}
+
+For instance the return $A_- b A_+ b^{-1}$ has a gap with word $ab$, and its opposite gap has inverse word. The gaps at $b$ have trivial reading. Thus the period is $2$. Its marked heights are illustrated below, with the 2 edges of each neutral pair distinguished by their direction.
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.73cm]
+\foreach \h in {-1,0,1,2}{\draw[gray!35] (-.15,\h)--(6.18,\h);\node[left] at (-.2,\h) {$\h$};}
+\foreach \x/\y/\v/\l/\c in {0/0/-1/{a^{-1}}/magenta,1/-1/0/a/magenta,2/0/1/b/blue,3/1/2/a/magenta,4/2/1/{a^{-1}}/magenta,5/1/0/{b^{-1}}/blue}{
+\draw[very thick,\c,->] (\x,\y)--(\x+1,\v);
+\node[\c] at (\x+.5,-1.62) {$\l$};}
+\foreach \x/\y in {1/-1,3/1,5/1}{\fill[magenta] (\x,\y) circle (2pt);}
+\end{tikzpicture}
+\end{center}
+The 2 marked heights for $a$ are $-1,1$. They agree modulo $2$, whereas the marked heights for $b$ agree already as integers. In the shift model at period $2$ we have
+\[
+ u_{11}=ez=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+ v_1=z=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Thus $u_{11}^2=0$ while $v_1^2=1$. This is one reason for using the row sum in the definition of $D_N$.
+
+\begin{prop}\label{normal}
+For an easy quantum group in the interval, normality of all entries in some dimension, support period $1$ and $G_N\subset K_N^+$ in every dimension are equivalent. Moreover $K_N^{++}$ has period zero.
+\end{prop}
+\begin{proof}
+Normality is exactly $v_i^*p_{ij}v_i=p_{ij}$. Apply Theorem~\ref{height}, taking the empty defining list for the last assertion.
+\end{proof}
+
+We will show that prescribing this elementary period gives 2 extremal quantum groups. The upper endpoint is more restrictive than the equation $[v_i^d,p_{ij}]=0$ might suggest.
+
+For $d\geq1$ let $R_N(d)$ be defined inside $K_N^{++}$ by a single return
+\[
+ A_-\, x\, A_+\, x^*,\qquad x=b_1\ldots b_{d-1},
+\]
+where $a,b_1,\ldots,b_{d-1}$ are distinct and the names of $x$ are retained in $x^*$. Put $R_N(0)=K_N^{++}$. We first give a presentation without partitions.
+
+\begin{prop}\label{upperpres}
+For $d\geq1$ the additional relations of $R_N(d)$ are
+\[
+ \begin{aligned}
+ q_{ij}&=v_{k_1}\ldots v_{k_{d-1}}p_{ij}v_{k_{d-1}}^*\ldots v_{k_1}^*,\\
+ [p_{ij},v_i^h p_{kl}v_i^{-h}]&=0\qquad(1\leq h<d)
+ \end{aligned}
+\]
+for all indices. We have $R_N(1)=K_N^+$, and $R_N(d)$ has support period $d$ and free diagonal torus.
+\end{prop}
+\begin{proof}
+The 2 principal gaps at $a$ give $ax$ and its inverse. The other gap words are trivial since the path is retraced and the 2 pairs are neutral. Thus the first equation is precisely the gap condition. The full reading is trivial, and only the crossings of $a$ with $b_h$ occur. Their words are $ab_1\ldots b_{h-1}$. In the gap equation extend this prefix to length $d$ by taking the remaining letters equal to $a$. In row notation this says that
+\[
+ v_i v_{k_1}\ldots v_{k_{h-1}} v_i^{d-h}
+\]
+fixes $p_{ij}$ by conjugation. Since $v_i^d$ does too, the prefix differs from $v_i^h$ by a stabilizer on the left. This proves the equivalence of the crossing tests with the displayed commutations. Now apply Theorem~\ref{height}. On the diagonal only the trivial word relation remains. For $d=1$ the relation is $q=p$.
+\end{proof}
+
+The main point is to deduce all the independent choices of $k_1,\ldots,k_{d-1}$ from the period alone. We do this by taking a shortest gap whose end heights differ as integers.
+
+\begin{lem}\label{level}
+Let the support period be $d>0$, and let $a^e X a^f$ be a gap of shortest length among the gaps of nonzero distance in the whole category. By reading the adjoint if necessary assume its distance $D$ positive. For every $1\leq h<D$ and every $b\ne a$ we have
+\[
+ a^h b a^{-h-1}\in H_a,\qquad a^h\in E_{ab}.
+\]
+In particular these conclusions hold for all $1\leq h<d$.
+\end{lem}
+\begin{proof}
+Measure heights from the marked point of the first $a$. The path $X$ starts at $\alpha=\chi(-e)$ and ends at $D+\beta$ with $\beta=\chi(f)$. All visits in $X$ to any one letter $c$ have the same integer height, since the intervening gaps are shorter and have distance zero. Across the edge from $h$ to $h+1$ the total signed number of steps in $X$ is one, as $\alpha\leq h<D+\beta$. Thus if $C_h$ is the set of letters at height $h$ we have
+\[
+ \sum_{c\in C_h} n_c=1,\qquad n_c=\text{exponent sum of }c\text{ in }X .
+\]
+
+Fix $c\in C_h$. Send $c$ to $b$ and every other letter to $a$. In the gap word $a^\alpha [X]a^{-\beta}$ all steps now use $a$ apart from the selected steps at level $h$. The result is
+\[
+ (a^h b a^{-h-1})^{n_c}\,a^D .
+\]
+Indeed a positive $b$ at level $h$ contributes $a^h b a^{-h-1}$ when all powers of $a$ are moved to the right, and a negative step contributes its inverse. This word and $a^D$ belong to $H_a$. Multiplying the resulting powers over $c$ proves the first assertion.
+
+Choose $c$ with $n_c\ne0$. It must meet the complement of the gap by balance and therefore crosses $a$. After the same relabeling the arc to a marked occurrence of $c$ has the form
+\[
+ (a^h b a^{-h-1})^m a^h
+\]
+for some integer $m$. For a negative occurrence the step itself is included, exactly as required by the marked point convention. This belongs to $E_{ab}$. The first factor belongs to $H_a$, so $a^h\in E_{ab}$. Finally $D$ is a positive multiple of $d$.
+\end{proof}
+
+This argument uses the signed number of visits to a level. Different letters can contribute, for example, $3$ and $-2$. There need not be a letter contributing one by itself.
+
+\begin{thm}\label{big}
+Every easy quantum group $G_N$ of support period $d$ satisfies $G_N\subset R_N(d)$ in all dimensions. The upper endpoint is attained.
+\end{thm}
+\begin{proof}
+For $d=0$ this is immediate. For $d>0$ use Lemma~\ref{level} and $a^d\in H_a$. For arbitrary letters $c_1,\ldots,c_{d-1}$ we have
+\[
+ a c_1\ldots c_{d-1}
+ =\left(\prod_{h=1}^{d-1}a^h c_h a^{-h-1}\right)a^d\in H_a .
+\]
+The assertion at $c_h=a$ uses the identity factor. Relabeling the marked letter allows every choice of row. The second assertion of Lemma~\ref{level} gives all the commutations of Proposition~\ref{upperpres}, including coincident indices by relabeling. Thus the relations of $R_N(d)$ hold. Its period was computed in Proposition~\ref{upperpres}.
+\end{proof}
+
+For instance every easy quantum group of period $2$ satisfies $v_k p_{ij}v_k^*=q_{ij}$ and $[p_{ij},q_{kl}]=0$ for all indices, since the commutation test conjugated by $v_i^*$ gives $[q_{ij},p_{kl}]=0$. The direction of conjugation matters. In $R_N(2)$ a row sum need not carry an initial projection in a different row back to its range projection. Indeed $H_a$ is generated by the words $ab$ with arbitrary $b$. In any product of these words and their inverses every step at even height uses $a$, a property preserved by cancellation. Thus $b^2$ for $b\ne a$ lies outside $H_a$. Lemma~\ref{model} separates this test.
+
+As a check of the upper bound we used \texttt{endpoints.py} on all $2562$ balanced signed strings of positive length through $8$ with trivial free reading. For each string the program computes the period from the heights and tests the defining return of $R_N(d)$ by the automaton procedure. At length $8$ there are $658,1572,152,8$ such strings with periods $0,1,2,3$ respectively. All the inclusion tests hold.
+
+We now construct the other endpoint. Denote by $\mathcal B_d$ the collection of balanced strings in which all visits to any one letter have the same height modulo $d$. Take $B_N(d)$ to be the quantum group defined inside $K_N^{++}$ by all these strings. Recall that $L_d$ is the kernel of the total degree map to $\mathbb Z_d$.
+
+\begin{prop}\label{lower}
+The category of $B_N(d)$ is exactly $\mathcal B_d$, and its triple is
+\[
+ M=[L_d,L_d],\qquad H_a=L_d,\qquad E_{ab}=F_\infty
+\]
+for all $a,b$. Its support period is $d$.
+\end{prop}
+\begin{proof}
+Every gap distance is zero modulo $d$. For $d>0$ the defining return of $R_N(d)$ is in $\mathcal B_d$, so Theorem~\ref{height} gives precisely $d$. For $d=0$ the distances are all zero. Every member of the generated category must therefore satisfy the same condition, again by Theorem~\ref{height}.
+
+To compute $M$, take the graph with vertices $\mathbb Z_d$ and one directed edge of each name from each $h$ to $h+1$. The inverse of a step goes backwards on that edge. For $d=2$ the 2 positive edges of any one name are distinct, and for $d=1$ the edges are loops. Based loops at zero, up to free cancellation, give exactly $L_d$. A string in $\mathcal B_d$ uses only one edge per name, with equal numbers of positive and negative passages. Its class in the abelianization of $L_d$ is trivial. Indeed choose a spanning tree and record the passages on the edges outside it, which give a free basis of the loop group. Each resulting exponent sum is zero. Since $L_d$ is invariant under relabeling this gives $M\subset[L_d,L_d]$.
+
+Conversely, let $x,y$ be words of degrees zero modulo $d$. First replace every position in $x,y$ by a different fresh letter with the same sign, obtaining $X,Y$. Then
+\[
+ X Y X^* Y^*
+\]
+belongs to $\mathcal B_d$, since each path is retraced at the same heights modulo $d$. Relabeling gives the commutator of $x,y$, proving equality.
+
+Every gap word has degree zero modulo $d$. Conversely for any $x\in L_d$ take the fresh spelling $X$ above. The return $A_+ X A_+ X^*$, with the path letters retained, belongs to $\mathcal B_d$ and gives $x\in H_a$ by relabeling. Finally a diamond with signs $+,+$ and identical copies of a fresh spelling gives every word as a crossing arc, with no restriction on its degree. This gives $E_{ab}=F_\infty$.
+\end{proof}
+
+The 3 relations in Proposition~\ref{lower} have a useful consequence for a matrix model. Once a row sum is chosen as reference, all ratios of row sums commute with each other and with the support projections. The same holds simultaneously at all translates by the reference unitary. Conjugation by this one unitary is therefore enough to describe the noncommutativity of the algebra.
+
+We give a concrete description of $B_N(d)$. At each site $h\in\mathbb Z_d$ take a classical monomial matrix, fixing the phase in its first row to one. The underlying compact space at a site is $X_N=\mathbb T^{N-1}\times S_N$. Write $p^{(h)}$ for the permutation matrix, and $t_i^{(h)}$ for the phases, with $t_1^{(h)}=1$.
+
+This crossed product also occurs in the computation in \cite{iso} of the quantum isometry groups of the pairing tori. We derive it here from the 3 parameters.
+
+\begin{thm}\label{crossprod}
+There is a presentation
+\[
+ C(B_N(d))=C\big(X_N^{\mathbb Z_d}\big)\rtimes\mathbb Z,\qquad
+ u_{ij}=p_{ij}^{(0)} t_i^{(0)} z ,
+\]
+where the implementing unitary $z$ moves site $h$ to site $h+1$ by conjugation. The acting group is $\mathbb Z$ also for $d>0$.
+\end{thm}
+\begin{proof}
+Inside $C(B_N(d))$ put $z=v_1$, $t_i=v_i v_1^*$. The translates by powers of $z$ of all $t_i$ commute since the corresponding words are in $L_d$ and $[L_d,L_d]\subset M$. They commute with all translates of the supports because $L_d$ is normal and contained in every $H_a$. The translates of all supports commute among themselves by the last parameter. For $d>0$ conjugation by $z^d$ fixes all these generators, since $z^d$ is represented by a word of $L_d$. Thus we have a map from the stated crossed product onto the coefficient algebra, using the site variables
+\[
+ p_{ij}^{(h)}=z^h p_{ij}z^{-h},\qquad t_i^{(h)}=z^h t_i z^{-h}.
+\]
+
+Conversely take the displayed matrix in the crossed product. The second magic matrix is $p^{(-1)}$, so we have a representation of $K_N^{++}$. Each word of $L_d$ evaluates to a function times $z^k$ with $k\in d\mathbb Z$. All such elements commute with the functions and with each other. Every translate of a support is a function. These facts give all the relations of Proposition~\ref{lower}. The maps are inverse on the generators, as the first row sum is $z$.
+\end{proof}
+
+Equivalently we may use independent full monomial matrices and take the subalgebra generated by their site-zero entries times the shift. Indeed divide every row phase by the first at that site, and include the first phase in the implementing unitary. This gives a map from the displayed presentation onto the subalgebra. Setting the first phase at every site equal to one gives an inverse. The independence of the phases explains why imposing $z^d=1$ would give the wrong algebra.
+
+For a second description let $\mathcal S_d$ consist of the pairings joining opposite signs at equal lower heights modulo $d$. For $d=0$ we require equality of heights in $\mathbb Z$, giving the category $\mathcal I_{\emptyset}$ of \cite{iso}. Denote by $U_N^{(d)}$ the corresponding unitary easy quantum group.
+
+\begin{cor}\label{pairintersection}
+We have $B_N(d)=U_N^{(d)}\cap K_N^{++}$. Equivalently,
+\[
+ \mathcal B_d=\langle\mathcal S_d,\,+-+-\rangle ,
+\]
+where the last generator is the alternating block of size $4$.
+\end{cor}
+\begin{proof}
+The torus computation of \cite{iso} identifies the affine quantum isometry group of the diagonal torus of $U_N^{(d)}$ with the intersection in the statement. Its presentation there is the crossed product of Theorem~\ref{crossprod}, with the same fundamental matrix, using independent sites indexed by $\mathbb Z$ at $d=0$. This gives the equality. By duality, intersection amounts to generating the category from the 2 lists, and the alternating block generates the category of $K_N^{++}$.
+\end{proof}
+
+We can now prove Theorem C from the introduction.
+
+\begin{thm}\label{interval}
+The support period is detected in every dimension. For every $d\geq0$ the easy quantum groups with support period $d$ are exactly those satisfying
+\[
+ B_N(d)\subset G_N\subset R_N(d)
+\]
+in all dimensions. The endpoints at $d=1$ are $K_N$ and $K_N^+$.
+\end{thm}
+\begin{proof}
+Detection follows from Theorem~\ref{height}. Any easy quantum group of period $d$ has its category contained in $\mathcal B_d$, so it contains $B_N(d)$. The opposite bound is Theorem~\ref{big}. Both endpoints have the same subgroup of periods, hence every intermediate easy quantum group does too. At $d=1$ the height condition is void and Proposition~\ref{upperpres} gives the upper endpoint.
+\end{proof}
+
+In particular the normal interval is just one of these intervals. The case $d=0$ is different from $d=1$ even at the lower endpoint, where the space of sites is infinite.
+
+For the lower endpoint the geometric description takes a particularly simple form. The phases at the various sites belong to the row algebra, and the permutation matrices form the remaining coordinates.
+
+\begin{prop}\label{sites}
+For $G_N=B_N(d)$ we have
+\[
+ \widehat{\Gamma}_N\backslash G_N=S_N^{\mathbb Z_d},
+\]
+with the action of $\Gamma_N$ factoring through the total degree modulo $d$.
+\end{prop}
+\begin{proof}
+The translated projections in Theorem~\ref{crossprod} are precisely the entries of the permutation matrices at the various sites. Alternatively $H_a=L_d$ for all $a$, so Proposition~\ref{configs} gives one permutation per site. The second permutation at a site is the permutation of the preceding site, with no further condition.
+\end{proof}
+
+The membership restriction on $M$ at fixed support period does not involve the 2 other parameters.
+
+\begin{thm}\label{tori}
+At support period $d$ the possible $M$ are exactly the normal subgroups generated with relabelings by cyclically reduced balanced words with constant height modulo $d$ on each letter. The maximum is $[L_d,L_d]$. For each possible $M$ the largest category with these prescriptions consists of
+\[
+ s\in\mathcal B_d,\qquad [s]\in M ,
+\]
+with distinct names for distinct blocks.
+\end{thm}
+\begin{proof}
+The first generation condition in Theorem~\ref{classification} gives necessity, using Theorem~\ref{height}. Conversely take the given reduced words as defining strings, adding for $d>0$ the return defining $R_N(d)$. This has trivial free reading and leaves $M$ unchanged. It gives the exact period by Theorem~\ref{height}, while for $d=0$ all distances vanish without an additional return. The maximum follows from Proposition~\ref{lower}.
+
+Now impose all the indicated strings at once. They include the preceding generators. Their readings belong to $M$ even after relabeling and the distances are zero modulo $d$, so the generated category still has the prescribed parameters. It can contain no further strings. This proves maximality.
+\end{proof}
+
+For the smallest torus there is a useful group presentation. Let $\mathbb Z^{N-1}$ denote the free abelian group on the $N-1$ phase ratios at one site, written additively.
+
+\begin{prop}\label{mintorus}
+The diagonal group of $B_N(d)$ is
+\[
+ \left(\bigoplus_{h\in\mathbb Z_d}\mathbb Z^{N-1}\right)\rtimes\mathbb Z
+\]
+with the shift action, where the first generator is the shift and the other generators are products of a site-zero generator with the shift.
+\end{prop}
+\begin{proof}
+In Theorem~\ref{crossprod} the diagonal equations set the permutation at site zero equal to the identity, and hence at every site by conjugation. This leaves precisely the displayed group algebra, with the specified generators.
+\end{proof}
+
+For example at $d=0$ and $N=2$ the smallest diagonal group is the restricted wreath product $\mathbb Z\wr\mathbb Z$, whereas $K_2^{++}$ itself has free diagonal group. Thus nontrivial diagonal relations occur even when the row sums never return universally to their own projections at a positive time.
+
+\section{Normal partial isometries}
+
+We now specialize to the interval $K_N\subset G_N\subset K_N^+$. Equivalently $d=1$, or $a\in H_a$ for every $a$. The extra factors in Definition~\ref{oriented} are absorbed by the stabilizers at the 2 ends. Consequently the 3 tests of Theorem~\ref{master} can be made with the full word, the open gaps and the open arcs between crossing blocks, omitting both end letters in the last 2 readings.
+
+A further simplification concerns the generators themselves. We show that the choices of copies in Definition~\ref{paths} can be dispensed with altogether. In this section we use $a^0$ for the neutral pair $aa^{-1}$ as a string, with $[a^0]=1$ in the free group.
+
+\begin{lem}\label{moves}
+In the presence of normal entries we can join the blocks of $2$ neighboring legs, retaining both legs. We can replace a run of one block by any other run of the same charge. We can also erase a run of charge zero.
+\end{lem}
+\begin{proof}
+The diagonal projection imposing equality of the 2 neighboring indices is the balanced block of size $4$ with the same 2 colors above and below. Composing with it gives the join. The one-block map between the old and new runs is balanced after rotation, giving the replacement. For erasure use the corresponding one-block functional. Each closed component contributes a factor $N$, which we discard.
+\end{proof}
+
+Let $\mathcal C$ be a category in the normal case and $(M,H,E)$ its triple. Whenever 2 strings of $\mathcal C$ agree outside an interval and have the same names there, we can compare the values of the intervals modulo $M$. Indeed the 2 whole readings belong to $M$, so the interval readings have the same image in $F_\infty/M$. A related observation for open paths will be useful.
+
+\begin{lem}\label{compare}
+In a string of $\mathcal C$, suppose we read $X$ from just after an occurrence of $a$ up to but excluding an occurrence of $b$. Suppose a relabeling fixes $a,b$ and all the letters on a complementary route from the same $a$ to another $b$, read backwards. Then
+\[
+ [X]H_b=\theta([X])H_b .
+\]
+There is a right coset version with a fixed route from another $a$ to the same $b$.
+\end{lem}
+\begin{proof}
+Work modulo $M$. Cut just after the chosen $a$. The prefixes before the visits to $b$ lie in one left coset of $\bar H_b$, since the intervening factors are products of powers of $b$ and gaps at $b$. One of these prefixes can be evaluated by going backwards, inverting the letters on the complementary route, since the total product is one. This representative is unchanged by $\theta$. The coset comparison follows by $\theta(H_b)\subset H_b$. For the right coset version use the suffixes starting after the visits to $a$ and ending just before $b$.
+\end{proof}
+
+First consider the words giving relations on the diagonal torus. By a cyclically reduced string we understand one with no neighboring inverse letters, including across the cut.
+
+\begin{prop}\label{relators}
+The subgroup $M$ is normally generated, with relabelings, by the cyclically reduced strings of $\mathcal C$.
+\end{prop}
+\begin{proof}
+Erase neighboring inverse letters of the same block by Lemma~\ref{moves}. Each erasure at the cut preserves the reading up to conjugacy. The process terminates at the empty string or a cyclically reduced one in $\mathcal C$. Now use Proposition~\ref{compute} for the whole category.
+\end{proof}
+
+Next take a letter $a$ and a freely reduced string $w$ avoiding $a$. We call $w$ a return at $a$ if the balanced string
+\[
+ T_a(w)=a^0 w a^0 w^*
+\]
+belongs to $\mathcal C$. In particular $[w]\in H_a$. The following result says that we can produce enough such returns even when $M$ is nontrivial.
+
+\begin{prop}\label{returns}
+The group $H_a$ is generated by $M,a$ and the words $\theta([w])$ where $w$ is a return at $c$ and $\theta(c)=a$.
+\end{prop}
+\begin{proof}
+It suffices to treat a gap $X$ at $a$ in a member of $\mathcal C$. If no letter of $X$ is through for $X$, all its letters are internal and balanced there. Identify them with a single letter. The reading of $X$ becomes trivial, and its complement is unchanged. Comparison of the 2 full readings modulo $M$ gives $[X]\in M$.
+
+Otherwise join the internal letters of $X$ to through letters, using neighbors in $X$. To do this, start at a through letter and whenever an internal letter is adjacent to a through one, join them, keeping the through name. This removes one internal name and leaves the complement unchanged. As long as an internal name remains there is such a change of type along $X$. At the end we have a string $Y$ with all its letters through and $[Y]=[X]$ modulo $M$.
+
+Double the interval $a^e Y a^f$. The letters in $Y$ are through also for this larger interval, as neither endpoint bears their name. Join the copies of $a$ at a seam if they were separate. Both seams now have charge zero. After rotation and replacement of the neutral runs we have $a^0 Y a^0 Y^*$. Erasing inverse neighbors in both copies reduces $Y$ to $w$, without changing the value. Thus $[X]\in M[w]$ with $w$ a return. Applying relabelings gives the stated generation, and the reverse inclusion follows from the indicated gap of each return.
+\end{proof}
+
+For example, the gap $b c c^{-1}b^{-1}d$ can contribute just the single generator $d$ after reduction. When $M\ne1$, the preliminary joins may change the free group value. This is the reason for taking generators over $M$.
+
+For 2 different letters $a,b$ and a reduced word $w$ avoiding them consider the diamond
+\[
+ D_{ab}(w)=a^0 w b^0 w^* a^0 w b^0 w^* .
+\]
+In the following diagram each shaded part is a copy of the same path or of its inverse, with identical names on all 4 copies.
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.61cm]
+\foreach \x/\l in {1.75/w,5.25/{w^*},8.75/w,12.25/{w^*}}{
+\fill[magenta!10,rounded corners] (\x-.68,-.46) rectangle (\x+.68,.48);
+\node at (\x,0) {$\l$};}
+\foreach \x/\c/\l/\h in {0/magenta/a/2.28,3.5/blue/b/1.48}{
+\draw[\c,very thick] (\x,\h)--(\x+7,\h);
+\foreach \y in {0,7}{
+\draw[thick,\c] (\x+\y,.44)--(\x+\y,\h);
+\node[\c] at (\x+\y,0) {$\l^0$};}}
+\end{tikzpicture}
+\end{center}
+For paths with no repeated names apart from runs this is the integer diamond picture of \cite{pc}. Repetitions at different places will now be essential.
+
+\begin{lem}\label{diamond}
+For any crossing of $a,b$ in $\mathcal C$ and any arc $x$ from $a$ to $b$ there is a reduced word $w$ avoiding $a,b$ such that
+\[
+ D_{ab}(w)\in\mathcal C,\qquad H_a[x]H_b=H_a[w]H_b .
+\]
+Here the subgroups are those of the whole category.
+\end{lem}
+\begin{proof}
+By the double coset observation following Proposition~\ref{compute} we may start with a gap at $a$ containing a through $b$, and take the first $b$ in it. The row, with the exponents on the indicated legs suppressed, reads
+\[
+ a\,X\,b\,Y\,a\,Z ,
+\]
+where $Z$ contains a $b$, and $X$ contains neither $a$ nor $b$. We use 2 doublings, the first with ends $a$ and the second with ends $b$.
+
+First consider the letters of $X$ which also occur in $Z$. If there are any, join all other letters of $X$ to them by neighboring joins within $X$, retaining the names occurring in $Z$. The joins may change $Y$, but fix $Z$. They preserve the left coset $[X]H_b$ by Lemma~\ref{compare}, using the $b$ in $Z$. If no letter of $X$ occurs in $Z$, join all of $X$ to the displayed $b$, starting at the right. The same comparison gives $[X]\in H_b$ and we may use the new first $b$, now adjacent to $a$. In this case the new path is empty.
+
+Denote the resulting path by $U$. Each of its letters occurs outside the interval being doubled. Double from $a$ to $a$, joining the copies of $a$ if necessary and normalizing the 2 seams. With $f$ the sign of the selected $b$, the result reads
+\[
+ a^0\, U\, b^f\, V\, a^0\, V'{}^*\, b^{-f}\, U^* .
+\]
+Here $V'$ may have new names on internal blocks of $V$. The 2 copies of $U$ have identical names, and the 2 displayed $b$'s are on the same block, since $b$ occurred in $Z$.
+
+For the second doubling take the interval across the cut
+\[
+ b^{-f}\, U^*\,a^0\,U\,b^f .
+\]
+Keep the letters of $U$ which meet its complement. If some do, join the remaining letters to these by neighboring joins in $U$. The same joins act on $U^*$ automatically. They preserve $H_a[U]$ by Lemma~\ref{compare}, using the other $a^0$ in the complement and the same final $b^f$. If none do, join $U$ into the middle $a$ starting at the left of $U$. The same comparison gives $[U]\in H_a$. The middle run, now of total charge zero, can be replaced by $a^0$ and the path by the empty path.
+
+We now have $b^{-f} W^* a^0 W b^f$ with all letters of $W$ through, and $a$ through as well. Doubling this interval and joining the copies of $b$ at a seam if necessary gives the diamond of $W$ after cyclic rotation and normalization. Reduce the 4 copies simultaneously by erasures, obtaining $D_{ab}(w)$. The 2 coset comparisons give the assertion.
+\end{proof}
+
+In the first doubling it is essential that we keep the other occurrence of $b$ outside the interval. Otherwise the 2 selected $b$'s could end up in different blocks. The second doubling has the same requirement for $a$, provided by the other seam.
+
+For example, suppose the category contains the balanced row
+\[
+ a\,(c d c^{-1})\,b\,d\,a^{-1}\,b^{-1}d^{-2}.
+\]
+In the first gap $X=c d c^{-1}$, the letter $c$ is internal and $d$ also occurs in the complement $Z=b^{-1}d^{-2}$. Joining $c$ to $d$ changes $X$ into $d d d^{-1}$, which reduces to $U=d$. The first doubling, from $a$ to $a^{-1}$, gives
+\[
+ a^0\,d\,b\,d\,a^0\,d^{-1}\,b^{-1}\,d^{-1}.
+\]
+Across the cut we now have $b^{-1}d^{-1}a^0 d b$, with complement $d a^0 d^{-1}$. Both $a,d$ are through. Doubling again, joining the copies of $b$ and rotating gives
+\[
+ a^0\,d\,b^0\,d^{-1}\,a^0\,d\,b^0\,d^{-1}=D_{ab}(d).
+\]
+Here the path letter $d$ survives both doublings with a single name. Thus the original path has changed, but $H_a[c d c^{-1}]H_b=H_a[d]H_b$ by Lemma~\ref{compare}.
+
+\begin{prop}\label{edges}
+The sets $E_{ab}$ consist precisely of the double cosets
+\[
+ H_a\theta([w])H_b,\qquad D_{ce}(w)\in\mathcal C,\quad
+ \theta(c)=a,\quad\theta(e)=b ,
+\]
+together with their reversed readings in the opposite sets and $H_a$ in $E_{aa}$. It suffices to take reduced paths avoiding $c,e$.
+\end{prop}
+\begin{proof}
+Each indicated path supplies an arc of its diamond. Conversely apply Lemma~\ref{diamond} to the original crossing before relabeling. The 2 factors from the end subgroups remain in the corresponding subgroups after relabeling. Proposition~\ref{compute} now gives the result.
+\end{proof}
+
+Use the graph of Section 3 with all types in the reduced word $w$. Starting at $1$ in $\Gamma$, record $(c,g\bar H_c)$ at each step $g\to g\bar c^e$. The reverse step gives the same vertex since $c\in H_c$. Require all visits to $c$ to give the same vertex $z_c$. The span of $c$ is the interval from its first to its last occurrence in $w$. For instance in $c e e c$ the spans overlap although the letters do not interlace.
+
+\begin{defn}\label{normalpaths}
+For a triple as in Definition~\ref{data} with $a\in H_a$ for all $a$, form the following $3$ lists with the above convention on visits.
+\begin{enumerate}
+\item Take cyclically reduced words ending at $1$ in $\Gamma$ for which $z_c,z_e$ are compatible whenever the $2$ letters interlace cyclically, in the order $c,e,c,e$.
+\item At $a$ take words avoiding $a$ which end in $\bar H_a$. Require $o_a$ compatible with every $z_c$, and $z_c,z_e$ compatible whenever their spans overlap.
+\item From $a$ to $b$, with $a\ne b$, take words avoiding $a,b$ such that $o_a$, all the $z_c$ and the final vertex $(b,\bar w\bar H_b)$ are pairwise compatible.
+\end{enumerate}
+The empty path is allowed whenever it passes the tests.
+\end{defn}
+
+Membership in the first list automatically gives balance, by $M\subset [F_\infty,F_\infty]$. The 3 lists can be made without specifying a category. We verify their interpretation.
+
+\begin{prop}\label{readpaths}
+The first list consists of the allowed cyclically reduced strings. The second and third lists consist respectively of the paths for which $T_a(w)$ and $D_{ab}(w)$ are allowed.
+\end{prop}
+\begin{proof}
+For a closed reading, visits to the same letter $c$ record the same vertex precisely when the intervening gaps are in $H_c$. The closing gap follows from the same observation across the cut. For 2 crossing letters the comparison of the recorded vertices tests membership of the intervening word in $E_{ce}$, since the initial step belongs to $H_c$. This proves the first assertion.
+
+In both remaining readings the neutral pairs have value one and each reverse copy retraces the path. The whole reading therefore closes. In the return, agreement at the 2 visits to the neutral pair $a^0$ says exactly $\bar w\in\bar H_a$. Every intermediate letter crosses $a$. 2 different intermediate letters cross precisely when their spans in $w$ overlap. Indeed if one occurs between 2 occurrences of the other we can complete the crossing in the reverse copy. For disjoint spans the 2 runs of visits are nested in the doubled reading and there is no crossing.
+
+In the diamond the visits to the 2 end letters already agree at their respective vertices. Every pair of different letters crosses, by using their occurrences in the 2 copies of $a^0 w b^0$. This gives exactly the third test.
+\end{proof}
+
+We can now specify the generation conditions. Images under relabeling are always taken after making the lists. In particular we never require an identification of letters to preserve a reduced spelling.
+
+The following form of the classification only uses ordinary reduced paths. The relabelings are made after checking the paths.
+
+\begin{thm}\label{class}
+The easy quantum groups $K_N\subset G_N\subset K_N^+$ correspond to the triples of Definition~\ref{data} with $a\in H_a$ for all $a$ satisfying the following conditions on the lists of Definition~\ref{normalpaths}.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item The first list normally generates $M$ in $F_\infty$, with relabelings.
+\item The second lists generate each $H_a$ over $\langle M,a\rangle$, using the images of the list at $c$ under all $\theta$ with $\theta(c)=a$.
+\item The third lists give all of $E_{ab}$ by taking the double cosets of their images with endpoints sent to $a,b$, allowing inverse readings with the endpoints exchanged and including $H_a$ for $a=b$.
+\end{enumerate}
+The correspondence reverses inclusions and the diagonal group is $F_N/(F_N\cap M)$.
+\end{thm}
+\begin{proof}
+Start with the category of $G_N$. By Theorem~\ref{exact} its triple is recovered by the universal row relations, and the allowed strings recover the category. Propositions~\ref{relators}, \ref{returns}, \ref{edges} and \ref{readpaths} give the 3 generation conditions.
+
+Conversely, from a triple satisfying these conditions start inside $K_N^+$ and impose the first list unchanged, the returns from the second lists and the diamonds from the third lists. All are allowed by Proposition~\ref{readpaths}. Thus their computed triple is contained in the given one. Its first subgroup contains all the first generators, giving equality for $M$. The gaps of the returns then give equality for the $H_a$, and the arcs of the diamonds give equality for the $E_{ab}$. Theorem~\ref{exact} proves the inverse assertion. The order follows from the tests and the universal relations, and Proposition~\ref{torus} gives the last formula.
+\end{proof}
+
+For the endpoint $K_N^+$ we have $M=1$, $H_a=\langle a\rangle$ and $E_{ab}=\emptyset$ for distinct letters, with $E_{aa}=H_a$. This is obtained by adding just the normality block to the presentation of $K_N^{++}$.
+
+\begin{thm}\label{free}
+Every easy quantum group in the normal interval with free diagonal torus is defined inside $K_N^+$ by a collection of returns $T_a(w)$ and diamonds $D_{ab}(w)$ with identical copies of the path. Conversely any such collection gives an easy quantum group with free diagonal torus. For finite collections, membership and equality are decidable.
+\end{thm}
+\begin{proof}
+The first assertion follows from Theorem~\ref{class} since for $M=1$ the first list contains only the empty word. Both types of strings have trivial free reading even after relabeling, giving the converse. For the decision assertion apply Proposition~\ref{decide} with the normality block added to the list.
+\end{proof}
+
+The program \texttt{free.py} implements this procedure in both intervals. For example, take the category generated over $K_N^+$ by $T_a(b^2)$. The automata for the marked letter $a$ accept $a b^2 a^{-1}$ and reject $c b^2 c^{-1}$ for $a,b,c$ distinct. Indeed $H_a$ is generated by $a$ and all the squares of the individual letters. In a reduced product of these generators every run outside $a$ has even exponent. Thus even a path whose total displacement is zero modulo $2$ can fail the return test.
+
+There is also a direct test of the hypothesis on the input. A finite list has free diagonal torus in all dimensions if and only if every one of its strings freely reduces to the empty word. For comparison, with no restriction on $M$ the very first test asks for membership in a normal subgroup.
+
+The roles of the last 2 parameters can be seen with short paths. For $a,b,c$ distinct, the diamond $D_{ab}(c)$ has freely trivial gaps and puts $c$ in $E_{ab}$. Its crossing of $a$ with $c$ also puts $1$ in $E_{ac}$. In contrast the return $T_a(c^2)$ puts $c^2$ in $H_a$ and $1$ in $E_{ac}$. It need not make $c$ stabilize the projections at $a$.
+
+\begin{prop}\label{commall}
+The condition $E_{ab}=F_\infty$ for all $a,b$ is imposed inside $K_N^+$ by the diamonds $D_{ab}(w)$ with all letters of $w$ distinct and different from $a,b$, allowing both signs. These diamonds alone give $M=1$ and $H_a=\langle a\rangle$.
+\end{prop}
+\begin{proof}
+Every word arises by relabeling one of these paths, with the endpoints sent to arbitrary letters. The paths automatically have consistent visits within a single copy. All the gaps in the diamonds have trivial free reading, by following the path and its reverse. Thus they supply no further relations of the first 2 kinds.
+\end{proof}
+
+\section{The period of the entries}
+
+We continue with $K_N\subset G_N\subset K_N^+$. We recall from \cite{pc} the description of the entry period by returns and gap charges, giving the arguments in our notation. The additional point here is to read this period on the subgroups $H_a$. For $m<0$ we write $u_{ij}^m=(u_{ij}^*)^{-m}$.
+
+\begin{prop}\label{examples}
+The relation of $T_a(b^m)$, for $m\ne0$ and $a\ne b$, is precisely $[p_{ij},u_{kl}^m]=0$ for all $i,j,k,l$. The relation of $D_{ab}(1)$, with the path empty, is commutation of all the $p_{ij}$.
+\end{prop}
+\begin{proof}
+For the return the 2 nontrivial gaps at $a$ read $b^m,b^{-m}$, and the gaps at $b$ read the identity in $F_\infty$. The first crossing arc is empty, so we must also verify commutation of $p_{ij}$ and $p_{kl}$. For the diamond all gaps read the identity and the same crossing occurs. Finally $u_{kl}^m=v_k^m p_{kl}$ has support $p_{kl}$ and sums over $l$ to $v_k^m$. Thus commutation with all these powers is equivalent to commutation with both the projections and the row powers.
+\end{proof}
+
+As in \cite{pc}, the entry period group $P_N$ consists of the integers $m$ such that
+\[
+ [p_{ij},u_{kl}^m]=0
+\]
+for all $i,j,k,l$. It is a subgroup by the support calculation in Proposition~\ref{examples}. Put $P=\bigcap_N P_N=s\mathbb Z$ with $s\geq0$. We call $s$ the entry period. Thus we are comparing a row sum with the supports in its own row for $d$, and an entry with all the supports for $s$.
+
+\begin{defn}
+A balanced string satisfies the $s$-condition, $s\geq0$, when for each gap $X$ and each letter $b$ the exponent sum $\sigma_b(X)$ belongs to $s\mathbb Z$. Denote the collection of these strings by $\mathcal D_s$.
+\end{defn}
+
+It is important that we take the exponent of each letter separately. The total charge of the gap is insufficient for the diagonal problem.
+
+\begin{prop}\label{entry}
+For an easy quantum group in the normal interval, $P_N=P$ for $N\geq3$, and $P$ is generated by the individual gap charges of its category. For distinct $a,b$ we have
+\[
+ P=\{m\in\mathbb Z\mid b^m\in H_a\}.
+\]
+In particular the category lies in $\mathcal D_s$ when $P=s\mathbb Z$.
+\end{prop}
+\begin{proof}
+A nonzero period $m$ gives the partition $T_a(b^m)$ by Proposition~\ref{examples} and independence in large dimension. Conversely consider a gap $X$ of nonzero total charge $k$. Join all its letters to one another by neighboring joins, and compress the result to $b^k$. By balance $b$ occurs also outside the gap. Doubling with the 2 end legs and joining at the seam gives $T_a(b^k)$, so $k\in P$.
+
+Suppose an individual charge fails to belong to $P$. Choose such a gap with the fewest different letters. Joining any 2 neighboring different letters makes every contribution vanish modulo $P$, by minimality. Since the total charge vanishes modulo $P$, precisely those 2 letters contributed nontrivially before the join. This holds at every change of letter, so there are only 2 letters $b,c$ in the gap. With $b$ first, join it to the left endpoint. Every run of $c$ inside the gap is now a whole gap of the joined block. Its charge belongs to $P$ by the first step, a contradiction.
+
+Write $P=s\mathbb Z$. Every generator of $H_a$ has exponent of $b$ divisible by $s$ for $b\ne a$, including after the relabelings of Proposition~\ref{compute}. The returns for periods give the reverse implication in the formula.
+
+To see equality in fixed dimension take $z$ the shift on $l^2(\mathbb Z_s)$ and $q$ the projection onto $\mathbb C\delta_0$, with $\mathbb Z_0=\mathbb Z$. Use the matrix
+\[
+ \begin{pmatrix}q&1-q&0\\1-q&q&0\\0&0&z\end{pmatrix}\oplus 1_{N-3}.
+\]
+Its row sums are one except for $z$ in the third row. Balance gives the word relations. For the gap relations at either of the first rows the exponent of $z$ is a multiple of $s$. For crossing relations all translates of the projections are diagonal. Theorem~\ref{master} applies, and $z^m$ commutes with $q$ precisely for $m\in s\mathbb Z$.
+\end{proof}
+
+We can impose the $s$-condition on an arbitrary generating list instead of the whole category. Indeed if it holds on the list, the matrix in the proof works for that list and thus every resulting period belongs to $s\mathbb Z$. Proposition~\ref{entry} now gives the condition for the whole category.
+
+\begin{thm}\label{possible}
+For normal entries a subgroup $M$ occurs at entry period $s$ if and only if it is normally generated, with relabelings, by cyclically reduced balanced words satisfying the $s$-condition. For each such $M$ the largest category with these $2$ parameters consists of the strings
+\[
+ w\in\mathcal D_s,\qquad [w]\in M ,
+\]
+where the reading uses distinct names for distinct blocks.
+\end{thm}
+\begin{proof}
+Necessity follows from Propositions~\ref{relators} and \ref{entry}. Conversely take the given words as partitions, adding $T_a(b^s)$ for $s>0$. This last partition has trivial free reading. The first parameter is therefore exactly $M$, by Proposition~\ref{compute} and Theorem~\ref{exact}. The preceding observation and the return give exactly $s\mathbb Z$, including $P=0$ without a return when $s=0$.
+
+For the last assertion generate a category using all the indicated strings. Their readings remain in $M$ under relabeling, and they include the previous generators. The same argument gives the prescribed parameters. Every partition of the generated category thus satisfies both tests and was already on the list. Maximality follows.
+\end{proof}
+
+In the case $s=1$ the condition is void and cyclic reduction costs only conjugacy. Thus every relabeling invariant normal subgroup contained in $[F_\infty,F_\infty]$ occurs. Moreover $H_a=F_\infty$ for all $a$ and $E_{ab}=F_\infty$ by the return of length one. This recovers the balanced case of the correspondence of Maa\ss en \cite{maassen}, extending that of Raum and Weber \cite{rwg}. For $s=0$ we will see directly why the diagonal torus is necessarily free.
+
+Here is a first example with nonfree diagonal torus and noncentral supports. It gives a useful comparison between the relations of the torus and those of the quantum group.
+
+\begin{prop}\label{mixed}
+For $s\geq2$ take the single partition with reading $a^s b^s a^{-s} b^{-s}$, where $a\ne b$. The corresponding quantum group inside $K_N^+$ has entry period $s$ and is defined by
+\[
+ [u_{ij}^s,u_{kl}^s]=0
+\]
+for all $i,j,k,l$. Its diagonal group is the quotient of $F_N$ by the commutations between the $s$-th powers of its specified generators.
+\end{prop}
+\begin{proof}
+The first test gives commutation of the powers of the row sums. The nontrivial gaps read powers of exponent $s$ or $-s$ at the other letter, and an empty crossing arc gives commutation of supports. Thus the powers $v_i^s p_{ij}$ commute. Conversely, by Fuglede's theorem \cite{fuglede}, commuting normal powers commute with one another's adjoints, and hence with their supports. Summing over the columns gives all the indicated row relations. The period follows from Proposition~\ref{entry}, or directly from the shift model. The first parameter gives the stated presentation on the diagonal.
+\end{proof}
+
+This diagonal group still maps onto $\mathbb Z*\mathbb Z_s$, by sending 2 generators to the free factors and the others to one. In particular the commutator of $a^s$ and $b a^s b^{-1}$ survives by free product normal form. We will see that it vanishes on the smallest torus at this period.
+
+The categories $\mathcal D_s$ and their periods are those of \cite{pc}. They give the lower endpoints of a second collection of intervals, all inside the one corresponding to $d=1$.
+
+\begin{thm}\label{powerint}
+Write $B'_N(s)$ for the quantum group associated to $\mathcal D_s$. Put $R'_N(0)=K_N^+$ and for $s>0$ define $R'_N(s)$ inside $K_N^+$ by
+\[
+ [p_{ij},u_{kl}^s]=0
+\]
+for all indices. Then the easy quantum groups with normal entries and entry period $s$ are precisely those between $B'_N(s)$ and $R'_N(s)$.
+\end{thm}
+\begin{proof}
+By Proposition~\ref{entry} the category is contained in $\mathcal D_s$. This collection is a category, since generating from all its strings preserves the $s$-condition. For $s>0$ it contains $T_a(b^s)$, and $R'_N(s)$ is obtained by imposing just this return, by Proposition~\ref{examples}. Both endpoints therefore have exactly the prescribed entry period. For $s=0$ use the same gap condition and the empty list over $K_N^+$. The conclusion follows by monotonicity of the period groups.
+\end{proof}
+
+In particular $B'_N(1)=K_N$ while $R'_N(1)$ has central supports and free diagonal torus. At entry period zero the powers give no extra defining relation at the upper endpoint. The lower endpoint is quite different, as can be seen from its homogeneous space.
+
+Let $I$ be the alphabet of $F_\infty$. Consider the free product and the kernel
+\[
+ W_s=\mathbb Z_s^{*\infty},\qquad Q_s=\ker(F_\infty\to W_s).
+\]
+We keep the oriented edges of the labeled Cayley graph of $W_s$ distinct, including the 2 positive edges in a cycle of length $2$. An inverse step traverses the corresponding positive edge backwards. An $a$-line in this graph is the set of edges and vertices of a coset of the factor generated by $a$. It is a cycle for $s>0$ and an infinite line for $s=0$.
+
+\begin{lem}\label{tree}
+A balanced reading satisfying the $s$-condition gives a closed walk in the Cayley graph of $W_s$. For each letter $a$ all its steps lie on a single $a$-line.
+\end{lem}
+\begin{proof}
+Read the word first in $\bigoplus_I\mathbb Z_s$, starting at zero. All steps with name $a$ lie on a single coordinate line parallel to $a$, since all intervening gaps have zero change in the other coordinates. Take these full coordinate lines, one for each letter used. Form the bipartite incidence graph of the lines and their points. This graph is connected by the walk, and is a tree. Indeed in a simple cycle each line would occur once, and the change along that line between its 2 different incident points would have a nonzero coordinate unchanged on all other lines of the cycle.
+
+Lift the initial point to $1\in W_s$. Whenever a point has been lifted to $g$, lift a new incident line of type $a$ by sending the point at displacement $k$ on it to $ga^k$. The tree gives a consistent lift, and reduction to the direct sum recovers each point. The lifted walk follows the given labels and signs. It returns to its starting point since the original walk does, and it has the asserted property. For $s=1$ each line has a single point with a loop, and the conclusion holds directly.
+\end{proof}
+
+The figure shows 3 successive lines for $s=3$. The choice of an omitted edge in each triangle is indicated by a broken line. On the right we have a second line of type $a$ at a different coset.
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=.95cm]
+\draw[very thick,magenta] (0,0)--(1,1.42)--(2,0);
+\draw[very thick,magenta,dashed] (2,0)--(0,0);
+\draw[very thick,blue] (2,0)--(3,-1.42)--(4,0);
+\draw[very thick,blue,dashed] (4,0)--(2,0);
+\draw[very thick,magenta] (4,0)--(5,1.42)--(6,0);
+\draw[very thick,magenta,dashed] (6,0)--(4,0);
+\foreach \x/\y in {0/0,1/1.42,2/0,3/-1.42,4/0,5/1.42,6/0}
+\fill (\x,\y) circle (1.7pt);
+\node[magenta] at (1,.45) {$a$};
+\node[blue] at (3,-.45) {$b$};
+\node[magenta] at (5,.45) {$a$};
+\end{tikzpicture}
+\end{center}
+A walk as in Lemma~\ref{tree} cannot use edges in both displayed $a$-triangles. This observation will also give an obstruction for subgroups smaller than the maximal one.
+
+\begin{lem}\label{basis}
+For $s>0$ the group $Q_s$ is free on one generator per line in the labeled Cayley graph of $W_s$. With a suitable choice of these generators the word in this basis of a closed walk based at $1$ is obtained by recording the signed passages along one chosen edge per line and freely reducing.
+\end{lem}
+\begin{proof}
+The graph covers the bouquet of circles labeled by $I$, and its based loops, with immediate reversals removed, are exactly the words of $Q_s$. The incidence graph of the cosets of factors and their points is a tree. A simple cycle would give a product of nonidentity powers from successively different free factors equal to one, contrary to free product normal form. Remove one positive edge per line. The remaining graph is a tree, since each factor cycle becomes a tree on its points and these trees are attached according to the incidence tree. The usual based loops out along this tree, across one omitted edge and back along the tree, give the asserted free basis. For $s=1$ the tree is a point.
+\end{proof}
+
+We write $Q_s'=[Q_s,Q_s]$. The smallest torus corresponds to the largest subgroup of relations, with the marked generators understood throughout.
+
+\begin{prop}\label{largest}
+The first parameter of $\mathcal D_s$ is $Q_s'$. In particular $\mathcal D_s$ has the smallest diagonal torus for normal entries at entry period $s$.
+\end{prop}
+\begin{proof}
+For $s=0$ the graph is a tree, so Lemma~\ref{tree} gives the trivial word in $F_\infty$. For $s>0$ use the same lemma. On each line the net signed passage number is the same on every positive edge, by conservation of the walk on the tree of cycles. More explicitly, removing the edges of that line separates its distinct vertices, so excursions off the line return to their point of departure. The sum of the signed passage numbers along the line is zero by balance, since this is the only line used for that letter. Hence each number vanishes. Lemma~\ref{basis} now gives membership in $Q_s'$. This subgroup is normal in $F_\infty$ and invariant under relabeling, so the upper bound follows.
+
+Conversely $Q_s$ for $s>0$ is generated by the conjugates of the powers $a^s$. Take 2 different fresh letters $a,b$ and 2 strings $x,y$ with mutually disjoint fresh letters, each used just once with arbitrary sign. The commutator
+\[
+ [x a^s x^{-1},y b^s y^{-1}]
+\]
+is balanced and satisfies the $s$-condition. Indeed each excursion out and back has zero displacement modulo $s$ and the powers at its turn are multiples of $s$. Following any one path letter between its visits thus gives zero change in the other coordinates. By relabeling we get the commutators of any 2 conjugates of the indicated powers. Their normal closure contains $Q_s'$, since in the quotient the generators of $Q_s$ commute. The period is given by the return $T_a(b^s)$ for $s>0$ and Proposition~\ref{entry} in all cases.
+\end{proof}
+
+For $s=0$ the same argument applies to each gap in a member of $\mathcal D_0$. Indeed its letters are individually balanced in the gap, and its own interior gaps have zero charges, hence so do its closing gaps by subtraction. Thus $H_a=\langle a\rangle$. The remaining parameter is a set of double cosets, described by integer words in \cite{pc}.
+
+We can now determine the other 2 parameters of the lower endpoint at every entry period.
+
+\begin{prop}\label{powerstab}
+For $B'_N(s)$ the triple is
+\[
+ M=[Q_s,Q_s],\qquad H_a=\langle a,Q_s\rangle,\qquad E_{ab}=F_\infty
+\]
+for all $a,b$, with $Q_0=1$.
+\end{prop}
+\begin{proof}
+We have computed $M$. For a gap $X$ in a member of $\mathcal D_s$, the points before and after the open interval $X$ agree in the direct sum of the cyclic groups, by the $s$-condition. They therefore agree in the lift of Lemma~\ref{tree}. This gives $[X]\in Q_s$. It follows that $H_a\subset\langle a,Q_s\rangle$.
+
+For the converse when $s>0$, take the return $T_a(x c^s x^*)$ with distinct fresh letters on $x$, different from $a,c$, allowing either sign. It belongs to $\mathcal D_s$. Between successive visits to a path letter the other coordinates have zero change modulo $s$, and the turns at $c$ have length $s$. Thus the main gap supplies all conjugates of powers $c^s$ by relabeling, giving $Q_s\subset H_a$. Finally all the diamonds of Proposition~\ref{commall} belong to $\mathcal D_s$, giving the last assertion.
+\end{proof}
+
+This yields the geometric counterpart of the shift model of Proposition~\ref{sites}. Put $W_{sN}=\mathbb Z_s^{*N}$ and write $b_i$ for the standard generators of the factors.
+
+\begin{thm}\label{powerspace}
+For the diagonal torus of $B'_N(s)$ the homogeneous space $\widehat{\Gamma}_N\backslash B'_N(s)$ is the compact space of functions
+\[
+ \sigma:W_{sN}\to S_N,\qquad \sigma(w b_i)(i)=\sigma(w)(i)
+\]
+for all $w$ and all $i$. The action of $\Gamma_N$ on this space factors through translation by $W_{sN}$.
+\end{thm}
+\begin{proof}
+By Proposition~\ref{powerstab}, the map $\Gamma_N\to W_{sN}$ sending $g_i$ to $b_i$ is well defined. Indeed $W_{sN}$ embeds in $W_s$ by the free product normal form and the defining kernel on $F_N$ is $F_N\cap Q_s$. The preimage of $\langle b_i\rangle$ in $\Gamma_N$ is exactly $H_i^{(N)}$. In Proposition~\ref{configs} all rows are therefore constant on the fibers of the map to $W_{sN}$, and the remaining conditions are precisely the displayed ones. Translation descends to the indicated action.
+\end{proof}
+
+Equivalently one puts a permutation at each vertex of the labeled Cayley graph of $W_{sN}$. An edge of type $i$ requires the permutations at its ends to agree on $i$. This is different from the independent permutations at the sites of $\mathbb Z_d$ in the support period problem.
+
+For $s\geq2$ there is an obstruction even inside $Q_s'$. We give the argument using only 2 of the free generators of Lemma~\ref{basis}. For group elements our commutator convention is $[x,y]=xyx^{-1}y^{-1}$.
+
+\begin{prop}\label{obstruction}
+Fix $s\geq2$ and different $a,b$. The normal subgroup $M_0$ of $F_\infty$ generated with relabelings by
+\[
+ [a^s,b a^s b^{-1}]
+\]
+is contained in $Q_s'$ and is nontrivial, but cannot occur at entry period $s$.
+\end{prop}
+\begin{proof}
+The 2 $a$-lines at $1$ and at $b$ are different. Map $Q_s$ to the free group on $A,B$ by keeping their 2 basis elements from Lemma~\ref{basis} and killing all others. Choose orientations so that $a^s$ maps to $A$ and $b a^s b^{-1}$ maps to $B$. The step out along $b$ and its reverse contribute nothing in this projection. In particular $M_0$ is nontrivial and is contained in $Q_s'$.
+
+Suppose $w$ is a balanced $s$-condition word in $M_0$. In the free basis of $Q_s$ it uses at most one generator of each type, by Lemmas~\ref{tree} and \ref{basis}. We claim that $w$ belongs to $[Q_s,Q_s']$. To see this, project $Q_s$ onto the free subgroup generated by the basis elements actually used by $w$. This fixes $w$. A generator of $M_0$, including an arbitrary conjugation in $F_\infty$, is a commutator of 2 conjugates of $c^s$ for the same $c$. Each of these conjugates, read as a based walk, goes to one $c$-line, winds once and returns. In the abelianization of the projected group both images are therefore multiples of the same generator, possibly zero. Their commutator vanishes modulo the third lower central subgroup, by bilinearity of commutators in a group of class at most 2. This proves the claim.
+
+The subgroup $[Q_s,Q_s']$ is normal in $F_\infty$ and invariant under relabelings. It cannot contain our original commutator. Indeed under the first projection it maps into the third lower central subgroup of the free group on $A,B$, whereas $[A,B]$ survives in the upper unitriangular $3\times3$ integer matrices, taking $A=1+e_{12}$ and $B=1+e_{23}$. Theorem~\ref{possible} would require $M_0$ to be generated by words of the kind just considered, giving a contradiction.
+\end{proof}
+
+We can now prove Theorem D from the introduction.
+
+\begin{thm}
+At support period $d$ the smallest diagonal torus is given by the relation subgroup $[L_d,L_d]$. For quantum groups with normal entries and entry period $s$ it is given by $[Q_s,Q_s]$. For $s\geq2$ some relabeling invariant normal subgroups of $F_\infty$ contained in this last group cannot occur at entry period $s$.
+\end{thm}
+\begin{proof}
+The 2 maxima are given by Theorem~\ref{tori} and Proposition~\ref{largest}. The strictly stronger restriction for normal entries follows from Proposition~\ref{obstruction}.
+\end{proof}
+
+\section{Free complexification}
+
+We return to the whole interval $K_N\subset G_N\subset K_N^{++}$. We will compare the support period $d$ of $G_N$ with the entry period $s$ of its intersection with $K_N^+$. These are both defined using the original fundamental representation.
+
+Put $J_N=G_N\cap K_N^+$. In terms of coordinate algebras this means imposing $p=q$. The intersection is taken in the quantum group sense, so we add the 2 sets of defining relations.
+
+\begin{prop}\label{intersection}
+The triple of $J_N$ is obtained by keeping $M$, replacing $H_a$ by $H'_a=\langle H_a,a\rangle$ and replacing $E_{ab}$ by
+\[
+ E'_{ab}=H'_a E_{ab} H'_b .
+\]
+In particular the diagonal torus is unchanged.
+\end{prop}
+\begin{proof}
+Add the one-block string $A_- A_+$. Its full reading is trivial, its nontrivial gap words are $a,a^{-1}$ and it has no crossings. Apply Proposition~\ref{compute}, noting that the diagonal double cosets already contain the identity.
+\end{proof}
+
+For a gap $a^e X a^f$ let $\sigma_c(X)$ denote the exponent sum of an individual letter $c$ inside $X$, without the endpoints. We will need only whether all these numbers vanish. We give the proof to isolate the role of the 2 supports.
+
+\begin{lem}\label{short}
+Suppose the support period differs from $1$. If there is a gap with an individual exponent sum different from zero, there is such a gap whose intervening word reduces freely to a string of distinct letters with arbitrary signs.
+\end{lem}
+\begin{proof}
+Choose a shortest gap $a^e X a^f$ of this kind. Between 2 successive visits to a letter inside $X$ all individual sums vanish, by minimality. The 2 visits must be of opposite signs, since otherwise the distance would be $1$ or $-1$, contrary to Theorem~\ref{height}.
+
+In fact the word between such visits reduces to one. To see this, use induction on the length of the intervening interval. It is balanced in every letter, all smaller gaps inside it have vanishing individual sums, and their endpoints have opposite signs. If the interval has a first letter, this letter occurs again. The word before the next visit reduces to one by induction, so the 2 visits cancel. The remaining suffix is still balanced and has the same properties. This proves the assertion.
+
+We can now cancel successive pairs of visits in $X$ together with the intervals between them. More explicitly, process the first letter. If it occurs again remove through its next occurrence, and otherwise retain it and continue on the suffix. This leaves distinct names and preserves all individual sums, at least one of which is nonzero.
+\end{proof}
+
+This lemma is special to the larger interval outside the normal case. In the normal case the intervening word could be a power $b^m$ of arbitrary exponent.
+
+\begin{prop}\label{central}
+Suppose $d\ne1$ and some individual exponent sum in a gap is nonzero. Then the supports of $J_N$ are central and
+\[
+ J_N=\widehat{\Gamma}_N\rtimes S_N ,
+\]
+where $\Gamma_N$ is the diagonal group of $G_N$ and $S_N$ permutes its marked generators.
+\end{prop}
+\begin{proof}
+For the gap in Lemma~\ref{short} its intervening reading belongs to $H'_a$, since the end powers are absorbed by $a$. Keep one surviving letter $b$ and send the other surviving letters to $a$. This gives $a^k b^{\pm1}a^l\in H'_a$ for some integers $k,l$, hence $b\in H'_a$. Relabeling gives $H'_a=F_\infty$ for every $a$.
+
+The surviving letter crosses $a$ because it has nonzero exponent inside the gap and must meet the complement by balance. Thus there is a crossing, and the double cosets give $E'_{ab}=F_\infty$ for all $a,b$. Consequently all supports commute with the row sums and with one another. There are no further relations between the magic matrix and the row group by Theorem~\ref{exact}. We obtain $C^*(\Gamma_N)\otimes C(S_N)$ with coproduct given by
+\[
+ \Delta(p_{ij})=\sum_k p_{ik}\otimes p_{kj},\qquad
+ \Delta(v_i)=\sum_k p_{ik}v_i\otimes v_k .
+\]
+These formulas follow from $u_{ij}=p_{ij}v_i$ and give the indicated semidirect product, as in the group-theoretical picture of Raum and Weber \cite{rwg} and Maa\ss en \cite{maassen}.
+\end{proof}
+
+In the other case we recover the alternating situation with mutually non-interfering blocks studied by Mang \cite{mang}. Here we need no classification result for these partitions.
+
+\begin{prop}\label{nonint}
+Suppose $d\ne1$ and all individual gap sums vanish. Then $d=0$, the signs alternate on each block and we have
+\[
+ M=1,\qquad H_a=1,\qquad H'_a=\langle a\rangle .
+\]
+In $J_N$ no positive power of the entries commutes with all supports in every dimension.
+\end{prop}
+\begin{proof}
+The gap distances are zero or $\pm1$, and the latter values would give $d=1$. Thus signs alternate on every block and $d=0$. The cancellation argument in Lemma~\ref{short} applies to every gap and to the balanced whole row. All readings and all oriented gap words are therefore trivial. Apply Proposition~\ref{intersection}.
+
+If all powers of a fixed exponent $m>0$ commuted with the supports, summing over a row in $J_N$ would give commutation of $v_i^m$ with every support. Here we use normality and row orthogonality, interpreting negative powers of entries by adjoints. This would give $b^m\in H'_a$ with $b\ne a$, which is impossible.
+\end{proof}
+
+We can now prove Theorem E from the introduction.
+
+\begin{thm}\label{dicho}
+For $d\ne1$ the entry period of $J_N=G_N\cap K_N^+$ is either $0$ or $1$. For $s=0$ we have $d=0$ and the diagonal torus is free. For $s=1$ the intersection has central supports and equals $\widehat{\Gamma}_N\rtimes S_N$.
+\end{thm}
+\begin{proof}
+Proposition~\ref{central} gives the second case when an individual gap sum is nonzero. Proposition~\ref{nonint} gives the first case when all these sums vanish. The diagonal torus is unchanged by Proposition~\ref{intersection}.
+\end{proof}
+
+Both possibilities occur for $d=0$. At the upper endpoint $K_N^{++}$ the intersection is $K_N^+$. At the lower endpoint $B_N(0)$ the translated supports all commute and the diagonal group is the one of Proposition~\ref{mintorus}. For a direct example of interference at height zero take the relator
+\[
+ (a b^{-1})(c e^{-1})(b a^{-1})(e c^{-1})
+\]
+with 4 different names. Its marked heights are all zero, but the gap between the 2 visits to $a$ contains a nonzero contribution from $c$.
+
+Thus the 2 periods organize the full interval as follows.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Support period of $G_N$ & Entry period of $J_N$ & Intersection $J_N$\\
+\midrule
+$1$ & $s\geq0$ & $G_N$ itself, between $B'_N(s)$ and $R'_N(s)$\\
+$0$ & $0$ & Normal entries and free diagonal torus\\
+$0$ & $1$ & $\widehat{\Gamma}_N\rtimes S_N$\\
+$d\geq2$ & $1$ & $\widehat{\Gamma}_N\rtimes S_N$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All rows occur, by the endpoints constructed above. The first row contains the 2 cases $s=0,1$ of the purely complex classification in \cite{pc} and all intermediate entry periods.
+
+We next ask which quantum groups in the interval arise by free complexification. For the general theory of gluing and the role of alternating relations we refer to Gromada \cite{gromada}. Here there is a direct test on the parameters. We may use right multiplication $u_{ij}z$ in the definition, since this matrix is conjugate to $zu_{ij}$ by the same unitary $z^*$ in the free product. Right multiplication has the advantage that the range projections stay unchanged.
+
+\begin{lem}\label{freeinsert}
+Put $\Lambda=\Gamma*\langle z\rangle$ and let $\eta:F_\infty\to\Lambda$ be given by $\eta(a)=\bar a z$. For the free complexification of an easy quantum group with triple $(M,H,E)$, the universal word, stabilizer and commutation tests recover respectively
+\[
+ \ker\eta,\qquad\eta^{-1}(\bar H_a),\qquad\eta^{-1}(\bar E_{ab}),
+\]
+where the barred sets are viewed inside the first free factor.
+\end{lem}
+\begin{proof}
+The row sums become $v_i z$. For any assignment of rows, $\Gamma$ maps to the row group by relabeling, and $\Lambda$ maps to the unitaries of the free product algebra by keeping $z$. Consequently if $\eta(g)$ is in the indicated subset of the first factor, the required test holds. In fact deleting $z$ gives $\bar g$.
+
+For the converse use the model of Lemma~\ref{model} with vertex sets $\Lambda/\bar H_a$ and with the same subsets $\bar E_{ab}\subset\Gamma\subset\Lambda$ in the edge rule. The double coset and inverse rules still hold. Form the semidirect product of its reflection group with $\Lambda$. Use for the original rows the unitaries of $\bar a\in\Gamma$, twice per type as before. This gives a representation of the original quantum group since all the original relations hold on that factor. Extend to the free product algebra by sending the circle generator to the unitary of $z\in\Lambda$. In the complexified matrix the row words now act by $\eta(g)$ and the range projections are unchanged. The base vertex, equality and nonadjacency tests of Lemma~\ref{model} give exactly the 3 necessary conditions. This calculation uses no easiness assertion about the output of free complexification.
+\end{proof}
+
+The retraction $\Lambda\to\Gamma$ deleting $z$ gives a useful reformulation. For $g\in F_\infty$ the images of $\eta(g)$ and $\bar g$ under this retraction agree. Thus
+\[
+ \eta(g)\in\Gamma\quad\Longleftrightarrow\quad\eta(g)=\bar g .
+\]
+When this holds the membership tests in the first factor are those of the original quantum group. It is enough to check it for the words, gaps and crossing arcs on a defining list, since their relations define the quantum group.
+
+We can now prove Theorem F from the introduction.
+
+\begin{thm}\label{freecrit}
+For an easy quantum group $K_N\subset G_N\subset K_N^{++}$ the following are equivalent.
+\begin{enumerate}
+\item $G_N$ is a free complexification.
+\item We have $\tilde G_N=G_N$ in all dimensions.
+\item We have $\eta(g)=\bar g$ in $\Gamma*\mathbb Z$ for all $g\in M$, $g\in H_a$ or $g\in E_{ab}$, for all marked letters.
+\end{enumerate}
+These conditions imply $d=0$, but $B_N(0)$ does not satisfy them.
+\end{thm}
+\begin{proof}
+Free complexification is idempotent by \cite{free}. Indeed 2 successive right multiplications replace the free unitary by the product of 2 free unitaries, which again generates a free copy of $C(\mathbb T)$ with the original algebra. For clarity, the inclusion $A_0\subset A$ of the first complexified algebra in its ambient algebra stays injective after taking the full free product with $C(\mathbb T)$. Indeed any representation of $A_0$ dilates to a representation of $A$ by extending the states of its cyclic summands, and a unitary representing the new generator can be extended by the identity on the orthogonal complement. We can therefore work in the iterated ambient free product. Substitution of the product of the 2 unitaries and evaluation of the second factor at one give inverse maps on the generated algebras. Thus the first 2 conditions are equivalent.
+
+By Lemma~\ref{freeinsert} the second implies the third, using the retraction deleting $z$. Conversely the third condition makes every defining relation of Theorem~\ref{exact} hold in $\tilde G_N$. Hence $\tilde G_N\subset G_N$, and evaluation at $z=1$ gives the other inclusion. Projecting $\Lambda$ onto its last factor shows that every word tested in the third condition has total degree zero. In particular $a^d\in H_a$ forces $d=0$.
+
+For $B_N(0)$ every $E_{ab}$ is $F_\infty$, so the test already fails on a generator of $F_\infty$. This proves the final assertion.
+\end{proof}
+
+There is a concrete way to see the last failure. In the free complexification of $B_N(0)$, evaluate the original matrix on 2 classical permutations, the identity and the transposition $(12)$. Thus $p_{11}$ becomes $diag(1,0)$ and every original row sum becomes one. Send $z$ to
+\[
+ \frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+The projection at $(1,1)$ no longer commutes with its translate by the first row sum, whereas all translates commute in $B_N(0)$. At the other extreme $K_N^{++}$ is a free complexification by Proposition~\ref{complex}.
+
+The alternating example with 4 different names above gives another free complexification. Indeed its relation holds on $K_N$, and replacing the entries by $u_{ij}z$ leaves the alternating product unchanged by cancellation of neighboring $z,z^*$. Applying this to the quantum group itself gives stability under free complexification. We can identify this quantum group explicitly.
+
+\begin{prop}\label{smallcomplex}
+The smallest free complexification in our interval is $\tilde K_N$, and the largest is $K_N^{++}$. The first is easy, given inside $K_N^{++}$ by the pairing
+\[
+ (a b^{-1})(c e^{-1})(b a^{-1})(e c^{-1})
+\]
+with distinct names. Equivalently, all products $AB^*$ of entries of the fundamental matrix commute with one another.
+\end{prop}
+\begin{proof}
+By monotonicity and idempotence \cite{free}, every free complexification containing $K_N$ contains $\tilde K_N$. Proposition~\ref{complex} gives the upper endpoint. Rotating the last 4 legs of the displayed pairing upstairs gives the flip of the 2 copies of $u\otimes\bar u$. The equation is therefore $AB^*CD^*=CD^*AB^*$ for arbitrary entries. These equations hold on $\tilde K_N$, since right multiplication by the free unitary cancels out in $AB^*$.
+
+Conversely, put $z=v_1$ and $w_{ij}=u_{ij}z^*$. Each $w_{ij}$ is a sum of products $AB^*$. As the list of products is closed under adjoints, the $w_{ij}$ generate a commutative algebra. The matrix $w$ is unitary with partial isometries as entries, hence represents $K_N$. Using this representation and the unitary $z$ in the universal free product gives the required factorization $u_{ij}=w_{ij}z$.
+\end{proof}
+
+We can also read off the parameters. Put $\Gamma_0=F_\infty/[F_\infty,F_\infty]$ and let $\eta_0:F_\infty\to\Gamma_0*\langle z\rangle$ send $a$ to $\bar a z$. Applying Lemma~\ref{freeinsert} to the classical group gives
+\[
+ M=\ker\eta_0,\qquad H_a=E_{ab}=\eta_0^{-1}(\Gamma_0)
+\]
+for all $a,b$. The diagonal group in dimension $N$ is
+\[
+ \langle \bar a_1 z,\ldots,\bar a_N z\rangle
+ \simeq \mathbb Z^{N-1}*\mathbb Z .
+\]
+Indeed replacing $z$ by $\bar a_1 z$ is an automorphism fixing the first free factor. The ratios $\bar a_i\bar a_1^{-1}$ for $i>1$ generate a free abelian subgroup of rank $N-1$ in that factor. In particular for $N\geq3$ the inclusion $\tilde K_N\subset K_N^{++}$ is strict, since in $F_N$ these ratios do not commute.
+
+In dimension $2$ we have equality. Indeed normalize $u$ as above to $w=uv_1^*$. Its first row consists of complementary projections, and the 2 magic matrices of supports therefore have the same first row. In size $2$ this forces equality everywhere. The second row sum of $w$ then commutes with the common projections, so all entries of $w$ and their adjoints commute.
+
+\section{Examples at fixed periods}
+
+We give 2 constructions in small dimensions. In both of them the diagonal torus is free and the homogeneous space of Section 3 is classical. Thus the distinction comes from the stabilizers $H_a$. We first fix the entry period with normal entries, then the support period with unequal supports.
+
+Work inside $K_N^+$ and let $s\geq2$. Start with all the diamonds of Proposition~\ref{commall}, so all translates of all support projections commute. For each $r\geq0$ add the relations
+\[
+ [p_{ij},v_x v_k^s v_x^*]=0,\qquad
+ v_x=v_{i_1}\ldots v_{i_t},\qquad 0\leq t\leq r ,
+\]
+for all choices of indices. Only positive words occur in the conjugating product. Denote the resulting quantum group by $G^{(r)}$.
+
+\begin{prop}\label{positive}
+The quantum group $G^{(r)}$ is easy, with free diagonal torus and entry period $s$. Its second parameter is
+\[
+ H_a=\langle a,\ x c^s x^{-1}\mid c\in I,\ x\text{ positive of length at most }r\rangle
+\]
+for each $a$, allowing repetitions and the empty word.
+\end{prop}
+\begin{proof}
+For each $0\leq t\leq r$ use the return
+\[
+ T_a(x c^s x^*),\qquad x=b_1\ldots b_t ,
+\]
+where $a,c,b_1,\ldots,b_t$ are distinct. Its main gap supplies the required relation after relabeling. At a letter $b_j$ the gap going around the turn reads
+\[
+ b_{j+1}\ldots b_t c^s b_t^{-1}\ldots b_{j+1}^{-1}
+\]
+or the corresponding word with $-s$ in place of $s$. The gaps across the neutral seams read the identity. At $c$ the gaps are trivial as well. Thus all gap relations are in the displayed list, all crossing relations hold by the diamonds, and the full readings are trivial. Theorem~\ref{master} gives the presentation and Proposition~\ref{compute} gives the formula for $H_a$. The case $t=0$ supplies the entry period $s$, and all the gap charges are multiples of $s$, proving the result.
+\end{proof}
+
+We require a representation satisfying the tests up to a given length, but failing the next one. We use 2 permutations $b,c$ acting on a chain of cycles. In the picture $s=3$ and $r=2$, with a final cycle of length $4$.
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1cm]
+\foreach \x/\c/\l in {0/magenta/b,2/blue/c,4/magenta/b}{
+\draw[very thick,\c,->] (\x,0)--(\x+1,1);
+\draw[very thick,\c,->] (\x+1,1)--(\x+2,0);
+\draw[very thick,\c,->] (\x+2,0)--(\x,0);
+\fill (\x+1,1) circle (1.7pt);
+\node[\c] at (\x+1,.33) {$\l$};}
+\draw[very thick,blue,->] (6,0)--(7,1);
+\draw[very thick,blue,->] (7,1)--(8,0);
+\draw[very thick,blue,->] (8,0)--(7,-1);
+\draw[very thick,blue,->] (7,-1)--(6,0);
+\foreach \x/\y in {0/0,2/0,4/0,6/0,7/1,8/0,7/-1}
+\fill (\x,\y) circle (1.8pt);
+\foreach \x/\j in {0/0,2/1,4/2,6/3}
+\node[below] at (\x,-.06) {$t_{\j}$};
+\node[blue] at (7,0) {$c$};
+\end{tikzpicture}
+\end{center}
+The inverse of the indicated permutation sends the left marked point of each of the first cycles to the right marked point. Moving from one cycle to the next requires passing through their common point.
+
+\begin{lem}\label{perms}
+For $s\geq2$ and $r\geq0$ there are permutations $b,c$ of a finite set with a marked point $t_0$ such that both $b^s,c^s$ fix $x^{-1}t_0$ for every positive word $x$ of length at most $r$ in $b,c$. For some word of length $r+1$ one of the $2$ powers moves $x^{-1}t_0$.
+\end{lem}
+\begin{proof}
+Place $r+1$ cycles of length $s$ in a chain, numbered from $0$ to $r$. Cycle $j$ has first and last points $t_j,t_{j+1}$ in its cyclic listing. Consecutive cycles meet just at their common marked point and nonconsecutive ones are disjoint. Attach a final cycle of length $s+1$ at $t_{r+1}$ with all its other points new. Take $b$ the product of the even numbered cycles and $c$ the product of the odd ones, including the final cycle numbered $r+1$. Within each product the supports are disjoint.
+
+Each inverse step can advance by at most one marked point. Before $r+1$ steps the final cycle cannot be reached, and both powers fix every point outside it. Taking the inverse steps of cycles $0,1,\ldots,r$ in that order reaches $t_{r+1}$ in exactly $r+1$ steps. The power of the permutation containing the last cycle moves this point.
+\end{proof}
+
+We can now distinguish all these quantum groups with the prescribed entry period using 4 rows.
+
+\begin{thm}\label{chain}
+For each $s\geq2$ the easy quantum groups $G^{(r)}$ have entry period $s$, free diagonal torus and $E_{ab}=F_\infty$ for all $a,b$. We have
+\[
+ G_N^{(0)}\supsetneq G_N^{(1)}\supsetneq G_N^{(2)}\supsetneq\ldots
+\]
+in every dimension $N\geq4$.
+\end{thm}
+\begin{proof}
+The parameter assertions follow from Propositions~\ref{commall} and \ref{positive}. Inclusion follows from the presentations. For strictness take the permutation matrices of Lemma~\ref{perms} on the Hilbert space of the finite set and the projection $q$ onto the vector at $t_0$. Use the model
+\[
+ V=\begin{pmatrix}
+ q&1-q&0&0\\
+ 1-q&q&0&0\\
+ 0&0&b&0\\
+ 0&0&0&c
+ \end{pmatrix}\oplus 1_{N-4}.
+\]
+The row unitaries are $1,1,b,c$ and additional identities. The conjugated projections are diagonal, so all the diamond tests hold. A permutation commutes with $q$ exactly when it fixes $t_0$. Thus the remaining commutations up to length $r$ hold by Lemma~\ref{perms}, and one at length $r+1$ fails. This gives strictness in each indicated dimension.
+\end{proof}
+
+The program \texttt{chain.py} tests the permutation construction for $2\leq s\leq9$ and $0\leq r\leq10$. It enumerates positive words in $b,c$ through length $r+1$ and checks both powers at every reached point. At length $r+1$ exactly one word and one choice of power fail in each of these examples.
+
+In this example even the real versions are independent of $r$. Indeed on imposing self-adjointness of the entries we get $v_i^2=1$. For even $s$ the power conditions vanish, and for odd $s$ those at length zero already force every $v_i$ to commute with every support.
+
+We next leave the normal interval. Our aim is to obtain many different stabilizers with an unchanged intersection with $K_N^+$.
+
+Fix $2\leq d<\infty$. We construct infinitely many easy quantum groups between $B_N(d)$ and $R_N(d)$ having free diagonal torus and commuting translates of all supports. By Theorem~\ref{dicho} they will all have the same intersection with $K_N^+$.
+
+First impose $E_{ab}=F_\infty$ by all diamonds with signs $+,+$ and paths of distinct fresh letters, with the same names on all 4 copies. The paths can use either sign at each step. The full readings and gap words are trivial, and every prescribed arc word occurs by relabeling. Thus this condition adds only the commutations. Now fix $m\geq1$ and put
+\[
+ w_m=(b c_{11}\ldots c_{1,d-1})(b c_{21}\ldots c_{2,d-1})
+       \ldots(b c_{m1}\ldots c_{m,d-1}) ,
+\]
+where all $c_{ij}$ are different, and $a,b$ are 2 other letters. The repeated $b$ is essential.
+
+\begin{defn}
+Let $G_N(d,m)$ be defined inside $R_N(d)$ by commutation of all translates of the supports and the return
+\[
+ A_+\,w_m\,A_+\,w_m^*
+\]
+with identical names on the $2$ paths.
+\end{defn}
+
+In quantum group language we are imposing commutation with a product of $m$ words of length $d$, all starting in the same row. The remaining rows are arbitrary and repetitions are allowed.
+
+\begin{prop}\label{products}
+The extra stabilizer relations in $G_N(d,m)$ are precisely
+\[
+ \left[p_{ij},\ (v_k V_1)(v_k V_2)\ldots(v_k V_m)\right]=0
+\]
+for every $i,j,k$, where $V_1,\ldots,V_m$ are arbitrary positive products of $d-1$ row sums. The quantum group $G_N(d,m)$ has support period $d$, free diagonal torus and $E_{ab}=F_\infty$.
+\end{prop}
+\begin{proof}
+The 2 main gaps give $w_m$ and its inverse. Each gap from a positive $b$ to the next positive $b$ gives a word $b c_{j1}\ldots c_{j,d-1}$, already in $H_b$ by the definition of $R_N(d)$. The reverse path gives the inverses of these words, and the 2 gaps at the turns give one. Every $c_{ij}$ retraces its step, with trivial gap words. This accounts for all stabilizers. Crossing relations are automatic and the full reading is trivial. All distances are multiples of $d$, and the return defining $R_N(d)$ supplies $d$.
+\end{proof}
+
+The following model distinguishes these quantum groups without increasing the matrix size. We use $n$ copies of the cycle of length $d$ and add one to the second coordinate on a single step.
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=.7cm]
+\foreach \j in {0,1,2}{
+\foreach \i in {0,1,2,3}{\fill (\i,2*\j) circle (1.65pt);}
+\foreach \i in {0,1,2}{\draw[blue,->] (\i+.08,2*\j)--(\i+.92,2*\j);}
+\draw[blue,->] (3,2*\j+.08) .. controls (3,2*\j+1) and (0,2*\j+1) .. (0,2*\j+.08);
+\node[left] at (-.67,2*\j) {$\j$};}
+\foreach \j in {0,1}{\draw[magenta,very thick,->] (.05,2*\j+.05)--(.95,2*\j+1.93);}
+\draw[magenta,very thick,->] (-.04,3.94) .. controls (-.68,3.5) and (-.68,-1.65) .. (.48,-1.35) .. controls (.78,-1.3) and (.78,-.31) .. (.96,-.06);
+\foreach \i in {0,1,2,3}{\node[below] at (\i,-1.48) {$\i$};}
+\node[blue] at (4,3.45) {$A^{-1}$};
+\node[magenta] at (4,2.4) {$B^{-1}$};
+\end{tikzpicture}
+\end{center}
+For $d=4,n=3$ the blue arrows give $A^{-1}$. For $B^{-1}$ replace the arrows leaving the first column by the magenta ones.
+
+\begin{thm}\label{chains}
+For $d\geq2$ and $N\geq3$ we have
+\[
+ G_N(d,m)\subset G_N(d,n)\quad\Longleftrightarrow\quad m\mid n .
+\]
+In particular the sequence indexed by $1,2,4,8,\ldots$ is strictly increasing in every such dimension. All these quantum groups have intersection $\widehat F_N\rtimes S_N$ with $K_N^+$.
+\end{thm}
+\begin{proof}
+When $m\mid n$ group the $n$ factors in Proposition~\ref{products} into consecutive groups of $m$. This gives the inclusion. For the converse use the set $\mathbb Z_d\times\mathbb Z_m$ and the permutations defined by
+\[
+ A^{-1}(h,t)=(h+1,t),\qquad
+ B^{-1}(h,t)=(h+1,t+\delta_{h0}).
+\]
+Denote their permutation matrices by the same symbols, and let $e$ be the projection onto the vector at $(0,0)$. Take
+\[
+ p=\begin{pmatrix}e&1-e&0\\1-e&e&0\\0&0&1\end{pmatrix}\oplus 1_{N-3},
+ \qquad (v_1,v_2,v_3,v_4,\ldots)=(A,A,B,A,\ldots).
+\]
+The 2 nonconstant rows use the same unitary, so $q$ is magic. All translates are diagonal. To test a positive product for commutation with $e$, follow its inverse from $(0,0)$, using the inverse steps in the written order of the product. A word of length $d$ beginning with $A$ returns to $(0,0)$, as required for $R_N(d)$. A word of length $d$ beginning with $B$ returns to the first column and adds one to the second coordinate. The remaining $d-1$ choices do not affect this calculation.
+
+Thus every test for $m$ factors holds. For $n$ factors with common first letter $B$ the second coordinate becomes $n$ modulo $m$, so the test fails unless $m\mid n$. The intersection assertion follows from Proposition~\ref{products} and Theorem~\ref{dicho}.
+\end{proof}
+
+The dimension bound is sharp for these examples. Indeed for $N=2$ both rows of a magic matrix use the same 2 complementary projections. By the relations of $R_2(d)$ every positive product of length $d$ fixes both of them, since either row can be its first row. Thus all the extra stabilizer relations in Proposition~\ref{products} hold already.
+
+The program \texttt{divisibility.py} verifies the permutation calculation for $2\leq d\leq12$, $1\leq m\leq16$ and $1\leq n\leq32$. In these examples the paths use arbitrarily many letters but one repeated row suffices for separation. In contrast, the graph construction of Lemma~\ref{model} gives a bound in terms of the number of letters in an individual test.
+
+\begin{question}
+For fixed periods $(d,s)$ and free diagonal torus, is there a dimension $N=N(d,s)$ such that $G_N$, with its fundamental representation, determines $G_n$ for every $n$?
+\end{question}
+
+In particular the question concerns both the case of normal entries with $s\geq2$ and that of support period $d\geq2$. In the first case Theorem~\ref{chain} gives separation in dimension $4$ for the decreasing sequences above. In the second case Theorem~\ref{chains} gives separation in dimension $3$ for the quantum groups ordered by divisibility.
+
+\section{Spheres and their orbits}
+
+Let $G=G_N$ be an easy quantum group in our interval. The first column $(u_{i1})$ is a point of the free complex sphere, with operator coordinates. Classically its orbit consists of the $N$ coordinate circles. To see the whole sphere we should take the orbit of a vector with arbitrary radii.
+
+We work as in \cite{iso} with the free complex sphere $S^{N-1}_{\mathbb C+}$, whose coordinates satisfy
+\[
+ \sum_i x_i x_i^*=\sum_i x_i^*x_i=1 .
+\]
+By a sphere we mean here a closed subspace containing $S^{N-1}_{\mathbb C}$. We consider the affine actions $x_i\to\sum_j u_{ij}\otimes x_j$. For an algebra given by a concrete model, we can use all the $*$-polynomial identities of the coordinates and take the universal completion. We specify below the assertions concerning the concrete norm.
+
+\begin{defn}\label{orbits}
+Put $\Omega=\{r\in\mathbb R^N\mid 0\leq r_1\leq\ldots\leq r_N,\ \sum_i r_i^2=1\}$. We use the sphere $S_{\min}(G)$ given by
+\[
+ x_i(r)=\sum_j u_{ij}r_j
+\]
+inside $C(\Omega,C(G))$. We write $X_r$ for the orbit at $r$, with algebra generated by the $x_i(r)$ inside $C(G)$.
+\end{defn}
+
+The sphere equations follow from biunitarity. We obtain every classical point since $K_N$ can permute the radii and supply the phases. The coproduct gives the action on both the sphere and each orbit. Conversely any $G$-invariant sphere must admit the above substitutions, by evaluating the second leg of the action at $r$. This proves minimality.
+
+Write $t_i=x_i x_i^*$ and $t'_i=x_i^*x_i$. Row orthogonality gives
+\[
+ t_i(r)=\sum_j p_{ij}r_j^2,\qquad t'_i(r)=\sum_j q_{ij}r_j^2 .
+\]
+In particular, for $k\geq1$ the following power sums are central,
+\[
+ P_k=\sum_i t_i^k=\sum_i (t'_i)^k,\qquad P_k(r)=\sum_j r_j^{2k}.
+\]
+Thus $P_1=1$. The first $N$ power sums determine $r$ by the Newton identities and our ordering of the radii.
+
+\begin{prop}\label{orbitfield}
+For the concrete sphere the fixed algebra of $G$ is $C(\Omega)$, generated by $P_1,\ldots,P_N$. The sphere is a continuous field over $\Omega$ with fibers $C(X_r)$. At the point $r=(1,\ldots,1)/\sqrt N$ we have $X_r=\widehat{\Gamma}_N$. For $0<r_1<\ldots<r_N$ we have $C(X_r)=C(G)$, equivariantly for left translation.
+\end{prop}
+\begin{proof}
+The power sums generate $C(\Omega)$ by separation. A fixed element is scalar at each $r$, by applying the counit to the second leg of its coproduct. Evaluation gives the stated fiber. Indeed if a section vanishes at $r$, multiplying it by continuous scalar functions vanishing near $r$ approximates it in norm. The norm of each section is continuous by construction.
+
+At equal radii we have $x_i=v_i/\sqrt N$, so Proposition~\ref{torus} applies. At distinct positive radii we can write
+\[
+ p_{ij}=\prod_{l\ne j}\frac{t_i(r)-r_l^2}{r_j^2-r_l^2},
+ \qquad u_{ij}=r_j^{-1}p_{ij}x_i(r).
+\]
+Thus the full algebra is obtained, and the action is the coproduct.
+\end{proof}
+
+For example, the following picture represents the ordered squared radii for $N=3$. The sides of the triangle correspond to one zero radius or to a coincidence of radii.
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1cm,font=\small]
+\draw[thick,blue!70!black,fill=blue!3] (0,0)--(4,0)--(2.6,2.1)--cycle;
+\draw (0,0)--(4,0) node[midway,below] {$r_1=0$};
+\path (0,0)--(2.6,2.1) node[midway,above,sloped] {$r_1=r_2$};
+\path (4,0)--(2.6,2.1) node[midway,above,sloped] {$r_2=r_3$};
+\foreach \x/\y in {0/0,4/0,2.6/2.1} \fill[magenta!85!black] (\x,\y) circle (2.3pt);
+\node[left] at (0,0) {$(0,0,1)$};
+\node[right] at (4,0) {$(0,\frac12,\frac12)$};
+\node[above] at (2.6,2.1) {$(\frac13,\frac13,\frac13)$};
+\node at (2.23,.7) {$X_r=G$};
+\end{tikzpicture}
+\end{center}
+At the left vertex we have a column space, at the top the diagonal torus. Thus for $K_N^{++}$ we pass from the free torus to $K_N^{++}$ itself by an arbitrarily small change of the radii.
+
+We now give equations for a second sphere. Let $\mathcal C$ be the category of $G$. For pairings we have the contractions of \cite{iso}. For a larger block the length of the block enters the formula.
+
+\begin{defn}\label{contract}
+We define $S_{\max}(G)$ inside $S^{N-1}_{\mathbb C+}$ by the relations
+\[
+ \sum_I\delta_s(I)x_{i_1}^{e_1}\ldots x_{i_n}^{e_n}
+       =\prod_{B\in s}P_{|B|/2},\qquad P_k=\sum_i (x_i x_i^*)^k,
+\]
+for all $s\in\mathcal C$ with signs $e_1,\ldots,e_n$. We order the blocks by first occurrence.
+\end{defn}
+
+For instance the alternating block of length $4$ starting with a negative sign gives $\sum_i(t'_i)^2=P_2$. In contrast the one-block string $++--$ gives $\sum_i x_i^2(x_i^*)^2=P_2$ when it belongs to the category.
+
+\begin{prop}\label{sandwich}
+We have $S_{\min}(G)\subset S_{\max}(G)$ and $G$ acts on $S_{\max}(G)$. On this sphere the power sums $P_k$ are central and equal to $\sum_i(t'_i)^k$. They generate the fixed algebra of $G$.
+\end{prop}
+\begin{proof}
+Since $\xi_s$ is fixed and $U^s$ is unitary we have $\xi_s^*U^s=\xi_s^*$. Applying this to the tensor of the radii gives the contraction on $S_{\min}(G)$, by summing independently on each block. The same row equation gives invariance of every left hand side in Definition~\ref{contract} under substitution. The alternating positive-first blocks show that each $P_k$ is invariant too, giving the action.
+
+Both alternating blocks of size $2k$ belong to the category by Proposition~\ref{ends}, giving equality of the power sums. Enclose one or 2 consecutive such blocks in an opposite pair. These noncrossing partitions give
+\[
+ \sum_i x_i P_k x_i^*=P_k,\qquad
+ \sum_i x_i P_k^2 x_i^*=P_k^2 .
+\]
+It follows by expansion that $\sum_i[x_i,P_k][x_i,P_k]^*=0$, proving centrality.
+
+Averaging a column of monomials of given signs with the Haar state applies the orthogonal projection onto the fixed vectors of the corresponding tensor power. These are spanned by the $\xi_s$ with these signs. Thus every averaged monomial is a linear combination of the contractions, hence a polynomial in the $P_k$. Density gives the assertion.
+\end{proof}
+
+One can therefore prescribe the radii in this second construction as well, as in the affine homogeneous space formalism of \cite{affine}. Jung and Weber \cite{jw} ask how many columns are needed to recover an easy quantum group from a partition quantum space. Here we use a single vector $ur$, with the freedom to choose $r$. At a coordinate vector this is an ordinary column, whereas distinct positive radii allow us to separate all the columns.
+
+\begin{thm}\label{orbitrelations}
+All the $*$-polynomial relations of $X_r$ follow in the universal $C^*$-algebra from the contractions of Definition~\ref{contract} with right hand sides
+\[
+ \prod_{B\in s}\left(\sum_j r_j^{|B|}\right).
+\]
+In particular, for distinct positive radii this is a presentation of $C(G)$ on $N$ generators.
+\end{thm}
+\begin{proof}
+Write $A_r$ for the universal algebra of these equations. The alternating blocks prescribe each $P_k$. Hence $A_r$ is the corresponding quotient of $C(S_{\max}(G))$ and has an equivariant surjection onto $C(X_r)$. Haar averaging on $A_r$ has scalar image by the preceding proof.
+
+If a polynomial $f$ vanishes on $X_r$, the average of $f^*f$ is therefore zero. Write the action as $\alpha(f)=\sum_l a_l\otimes b_l$, with the $a_l$ linearly independent in the polynomial algebra of $G$. For the Haar state $h$ we have
+\[
+ \sum_{lm}h(a_l^*a_m)b_l^*b_m=0 .
+\]
+The scalar Gram matrix is positive definite by faithfulness on the polynomial algebra. Thus all $b_l$ vanish, and the counit gives $f=0$.
+
+For distinct positive radii the interpolation formulas of Proposition~\ref{orbitfield} are polynomial. The resulting entries satisfy all the defining relations of $G$ by what we just proved, and reconstruct the $x_i$ in $A_r$. This gives the inverse on the universal algebras.
+\end{proof}
+
+We can pass from the second sphere to the first by imposing just the ordinary Newton identities on the power sums. Consider the formal series with central coefficients
+\[
+ D(z)=\exp\left(-\sum_{k\geq1}\frac{P_k}{k}z^k\right).
+\]
+On the first sphere $D(z)=\prod_j(1-r_j^2z)$. The following converse concerns all the orbits at once.
+
+\begin{thm}\label{newton}
+The universal completion of the coordinate algebra of $S_{\min}(G)$ is given inside $S_{\max}(G)$ by requiring that $D(z)$ have degree at most $N$. In particular these additional equations concern only the fixed algebra.
+\end{thm}
+\begin{proof}
+In an irreducible representation of the indicated quotient, the $P_k$ are scalars. Factor $D(z)=\prod_{j=1}^N(1-\lambda_j z)$ over $\mathbb C$, padding with zeros. Taking the logarithmic derivative gives $P_k=\sum_j\lambda_j^k$ for $k\geq1$. This holds also for $k=0$ if we set $P_0=N$.
+
+To see that the $\lambda_j$ are squared radii, take a unit vector and sum the spectral measures of the $t_i$ at that vector. This gives a positive measure $\mu$ on $[0,1]$ satisfying
+\[
+ \int f(t)\,d\mu(t)=\sum_j f(\lambda_j)
+\]
+for every polynomial $f$. With $Q(t)=\prod_j(t-\lambda_j)$ use $f=Q\bar Q$, where the bar conjugates coefficients. Thus $\mu$ is supported on the real roots in $[0,1]$. Interpolating on the distinct complex roots now shows that each has mass equal to its multiplicity. Hence all $\lambda_j$ belong to $[0,1]$ and they sum to $1$.
+
+After ordering, write $\lambda_j=r_j^2$. The representation factors through $A_r$, so every polynomial identity of the concrete first sphere holds by Theorem~\ref{orbitrelations}. Irreducible representations separate points, proving the assertion.
+\end{proof}
+
+There can be other values of the power sums on $S_{\max}(G)$. Take $G=K_N^+$ or $K_N^{++}$ and $N\geq3$. In the real plane take the projections $e_1,e_2,e_3$ onto the lines making angles $0,\pi/3,2\pi/3$ with the horizontal axis. Put
+\[
+ x_i=\sqrt{2/3}\,e_i\quad(i\leq3),\qquad x_i=0\quad(i>3).
+\]
+We have $\sum e_i=3/2$ times the identity, and $P_k=(2/3)^{k-1}$. Removing an interval block gives exactly the corresponding scalar, so all the noncrossing contractions hold. On $S_{\min}(G)$ we have $P_3\geq P_2^2$, with equality at a radius vector only if all its nonzero squared radii equal $P_2$. Here equality holds with $P_2=2/3$, which is impossible for a list of radii with sum of squares $1$. Indeed $D(z)=(1-2z/3)^{3/2}$ is not a polynomial. This proves strict inclusion even with the universal completion.
+
+\section{Isometries of the spheres}
+
+For a space $S$ in the free complex sphere write $G^+(S)$ for the largest compact quantum subgroup of $U_N^+$ acting affinely on $S$. We use the convention of \cite{iso}. For a fundamental matrix $w$ the substitution is
+\[
+ x_i\to Y_i=\sum_j w_{ij}\otimes x_j .
+\]
+One imposes the coefficients of the polynomial relations after substitution. Composing 2 substitutions gives the coproduct, and the identity matrix gives the counit. Our upper bounds use only polynomial identities. The groups giving equality will also act on the concrete spaces under consideration.
+
+Let $T(S)$ be the section obtained by imposing $t_i=t'_i=1/N$ for every $i$. We write $G^+(S,T(S))$ when the action is required to restrict to this section. We begin with the case where the section is marked.
+
+\begin{prop}\label{flattorus}
+For every $S_{\min}(G)\subset S\subset S_{\max}(G)$ we have
+\[
+ T(S)=\widehat{\Gamma}_N,\qquad
+ G\subset G^+(T(S))\subset K_N^{++}
+\]
+in the coordinates $x_i=g_i/\sqrt N$ of the diagonal torus.
+\end{prop}
+\begin{proof}
+The equal radius orbit gives the inclusion of the torus. Conversely put $g_i=\sqrt N x_i$ on the section of the second sphere. These are unitaries, and the contraction of $s$ with $b$ blocks becomes
+\[
+ \sum_{I:\,\delta_s(I)=1}g_{i_1}^{e_1}\ldots g_{i_n}^{e_n}=N^b .
+\]
+There are $N^b$ unitary summands, so each is one, by summing $(1-v)^*(1-v)$ over them. These are exactly the diagonal relations, proving the equality.
+
+The coproduct on the row sums gives the action on the torus. Conversely for any affine action the elements $\sum_j w_{ij}\otimes g_j$ are unitary. Since $\Gamma_N$ maps onto $\mathbb Z^N$ in the marked generators, reading the nonzero weights in both unitarity equations gives
+\[
+ w_{ia}w_{ib}^*=w_{ia}^*w_{ib}=0\qquad(a\ne b).
+\]
+Thus $w_{ia}=w_{ia}\sum_b w_{ib}^*w_{ib}=w_{ia}w_{ia}^*w_{ia}$, giving the last inclusion as in \cite{iso}.
+\end{proof}
+
+The advantage of using all the radii is that after this first step we can immediately conclude. In fact one suitably chosen vector of radii suffices.
+
+\begin{lem}\label{onevector}
+Let $w$ be a biunitary of partial isometries. If for one $0<r_1<\ldots<r_N$ in $\Omega$ the elements $y_i=\sum_j w_{ij}r_j$ satisfy the contractions of $S_{\max}(G)$, then $u_{ij}\to w_{ij}$ defines a representation of $C(G)$.
+\end{lem}
+\begin{proof}
+By row orthogonality the power sums of the $y_i$ are $\sum_j r_j^{2k}$ times the identity, using the column sums of the range projections. Thus the $y_i$ represent the algebra $A_r$ of Theorem~\ref{orbitrelations}. The interpolation formula applied to the $y_i$ gives precisely the $w_{ij}$, proving the result.
+\end{proof}
+
+For example, the inclusions of the 2 kinds of spheres determine the inclusions of quantum groups. If $G,H$ are 2 easy liberations in the given dimension, then
+\[
+ S_{\min}(G)\subset S_{\max}(H)\quad\Longleftrightarrow\quad G\subset H.
+\]
+Indeed apply the lemma to the fundamental matrix of $G$ for necessity. Conversely the orbit construction is increasing and Proposition~\ref{sandwich} applies. This argument works in each dimension, even when different categories give the same quantum group there.
+
+\begin{prop}\label{marked}
+For any $G$-invariant sphere $S_{\min}(G)\subset S\subset S_{\max}(G)$ we have
+\[
+ G^+(S,T(S))=G^+(S)\cap K_N^{++}=G .
+\]
+In particular the marked sphere recovers the fundamental representation in every dimension.
+\end{prop}
+\begin{proof}
+The action of $G$ restricts to the torus by Proposition~\ref{flattorus}. The same proposition gives the inclusion of the marked group in the middle group. For the latter, evaluate its action at a classical point with distinct positive radii and use Lemma~\ref{onevector}.
+\end{proof}
+
+We turn to the question of removing the marking. For normal entries we can use the argument of \cite{iso}. The following observation will also take care of the exceptional classical case.
+
+\begin{lem}\label{normalsphere}
+For $G\subset K_N^+$ the coordinates of $S_{\max}(G)$ are normal. For a $G$-invariant intermediate sphere $S$ we have $G^+(S)=G$ if $G\ne K_N$, and $G^+(S)=U_N$ if $G=K_N$.
+\end{lem}
+\begin{proof}
+The contraction of $++--$ and the equality of the 2 power sums of order $2$ give
+\[
+ \sum_i(t_i-t'_i)^2=0 .
+\]
+Indeed $\sum_i t_i t'_i=P_2$ by the cyclic coloring $+--+$ of the same block, and we take adjoints for the other product. This proves normality.
+
+If $\Gamma_N$ is abelian the torus is classical. Its affine group is $K_N$ by \cite{iso}, so $G=K_N$. Commutation of 2 distinct marked generators means that $M$ contains their commutator. Relabeling gives $M=[F_\infty,F_\infty]$, and the same argument applies in all dimensions. The category then contains all balanced partitions. The crossing pairings give, by contraction and expansion,
+\[
+ \sum_{ij}[x_i,x_j][x_i,x_j]^*
+ =\sum_{ij}[x_i,x_j^*][x_i,x_j^*]^*=0 .
+\]
+Thus the sphere is classical and has affine group $U_N$ by \cite{iso}. In dimension $1$ the assertion follows from the circle relations.
+
+Otherwise no 2 distinct generators commute, by permutation symmetry. For the action of $G^+(S)$ evaluate $Y_i Y_i^*=Y_i^*Y_i$ on the torus and take the weight $e_a-e_b$ with $a\ne b$. We get
+\[
+ w_{ia}w_{ib}^*\otimes g_a g_b^{-1}
+   = w_{ib}^*w_{ia}\otimes g_b^{-1}g_a .
+\]
+The 2 group elements differ. Hence the coefficients vanish, giving partial isometries as before. Proposition~\ref{marked} finishes the proof.
+\end{proof}
+
+When the 2 supports differ, there is no normality equation to start with. Instead consider the 2 spaces of fourth degree monomials
+\[
+ V_+=span\,\{x_i x_j^* x_k x_l^*\},\qquad
+ V_-=span\,\{x_i^* x_j x_k^* x_l\}.
+\]
+Both contain $1$ and $P_2$. The lower endpoint at the prescribed support period will allow us to compute their intersection.
+
+\begin{lem}\label{alternating}
+Suppose $d\ne1$ and $S$ is a $G$-invariant intermediate sphere. Then
+\[
+ V_+\cap V_-=\mathbb C1+\mathbb C P_2
+\]
+inside the coordinate algebra of $S$.
+\end{lem}
+\begin{proof}
+Use $B_N(d)\subset G$ and its model by independent full monomial matrices $k_h$ at the sites of $\mathbb Z_d$, followed by the shift $z$, as in Theorem~\ref{crossprod}. In an alternating product starting with a positive sign the matrix coefficients of the action are products at site $0$ alone. For a negative first sign they are products at site $-1$ alone. Write $\alpha_k$ for substitution by a classical monomial matrix $k$. For $a\in V_+\cap V_-$ evaluation of the 2 resulting functions on the product of the sites gives
+\[
+ \alpha_{k_0}(a)=\alpha_{k_{-1}}(a).
+\]
+The sites are different, so we can take one matrix arbitrary and the other equal to the identity. Thus $a$ is fixed by $K_N$.
+
+Average a positive-first expression for $a$ over the classical phases and permutations. Phase invariance leaves just the matchings $i=j,k=l$ and $i=l,j=k$. The part with all indices equal gives a multiple of $P_2$. For the other 2 parts the sums are
+\[
+ \sum_{i\ne k} t_i t_k=1-P_2,\qquad
+ \sum_{i\ne j}x_i x_j^* x_j x_i^*=1-P_2 .
+\]
+This proves the inclusion, and the 2 elements are independent already on classical points.
+\end{proof}
+
+There is still the possibility that an action reflects the interval of values of $P_2$. We use the average on the classical sphere to decide this question.
+
+\begin{lem}\label{fourth}
+Under the assumptions of Lemma~\ref{alternating}, every affine unitary action on $S$ preserves $P_2$.
+\end{lem}
+\begin{proof}
+Write $\beta$ for the action, with matrix $w$. Both spaces $V_\pm$ are invariant under substitution, so
+\[
+ \beta(P_2)=a\otimes P_2+b\otimes1 .
+\]
+Here $a,b$ are self-adjoint polynomial coefficients and $\Delta(a)=a\otimes a$, $\varepsilon(a)=1$ by coassociativity and the counit. Hence $a$ is unitary, by Haar invariance applied to $a^*a$ and faithfulness on the polynomial algebra. Thus $a^2=1$.
+
+Let $\nu$ denote integration on the classical complex unit sphere. Its fourth moments are
+\[
+ \nu(z_j\bar z_k z_l\bar z_m)
+ =\frac{\delta_{jk}\delta_{lm}+\delta_{jm}\delta_{kl}}{N(N+1)} .
+\]
+Indeed the phases leave just the 2 matchings. Invariance under replacing the first coordinate by $(z_1+z_2)/\sqrt2$ gives $\nu(|z_1|^4)=2\nu(|z_1z_2|^2)$, and summation gives the formula.
+
+Apply $id\otimes\nu$ to the action on $P_2$. For each row the first matching gives $(\sum_j w_{ij}w_{ij}^*)^2=1$, and the second gives $\sum_j w_{ij}(\sum_k w_{ik}^*w_{ik})w_{ij}^*=1$. Hence
+\[
+ b=c(1-a),\qquad c=\frac{2}{N+1}.
+\]
+On the sphere we have $P_2\geq1/N$ by summing $(t_i-1/N)^2$. Evaluate the action at a coordinate vertex, where $P_2=1$. On the projection $(1-a)/2$ the resulting value is $2c-1$, whereas
+\[
+ \frac1N-(2c-1)=\frac{(N-1)^2}{N(N+1)}>0 .
+\]
+Thus this projection vanishes, proving the assertion.
+\end{proof}
+
+We can now prove Theorem G from the introduction.
+
+\begin{thm}\label{qiso}
+For every easy quantum group $K_N\subset G_N\subset K_N^{++}$ and every $G_N$-invariant sphere $S_{\min}(G_N)\subset S\subset S_{\max}(G_N)$ we have
+\[
+ T(S)=\widehat{\Gamma}_N,\qquad G^+(S,T(S))=G_N,\qquad
+ G^+(S)=
+ \begin{cases}
+ G_N&\text{if }G_N\ne K_N,\\
+ U_N&\text{if }G_N=K_N .
+ \end{cases}
+\]
+The conclusions apply in particular to both endpoint spheres.
+\end{thm}
+\begin{proof}
+Propositions~\ref{flattorus} and \ref{marked} and Lemma~\ref{normalsphere} leave the case $d\ne1$. Evaluate the invariance of $P_2$ at the $j$-th coordinate vertex. For $D_i=w_{ij}w_{ij}^*$ we obtain
+\[
+ \sum_i D_i^2=1=\sum_i D_i .
+\]
+Each $D_i$ is a positive contraction, so all are projections. This holds for every column. Thus $w$ has partial isometries as entries, and Proposition~\ref{marked} applies.
+\end{proof}
+
+For a single orbit we have the following sufficient condition. Here even the classical group $K_N$ can be recovered without a marking.
+
+\begin{prop}\label{singleorbit}
+Let $0<r_1<\ldots<r_N$ with $r\in\Omega$. If $\sum_j r_j^4\ne 2/(N+1)$ or $G\subset K_N^+$, we have
+\[
+ G^+(X_r)=G
+\]
+for every easy quantum group in our interval.
+\end{prop}
+\begin{proof}
+First suppose $c_r=\sum_j r_j^4\ne 2/(N+1)$. On the orbit $P_2=c_r$. Average the transformed equation over the classical points obtained by independently changing the phases and permuting the radii. For the 4 equal indices the average is $A=c_r/N$. For each of the 2 matchings with 2 distinct indices it is $B=(1-c_r)/(N(N-1))$. All other terms vanish. As in Lemma~\ref{fourth}, writing $D_{ij}=w_{ij}w_{ij}^*$, we obtain
+\[
+ c_r=A\sum_{ij} D_{ij}^2+2B\left(N-\sum_{ij}D_{ij}^2\right).
+\]
+Since $A\ne2B$ this gives $\sum_{ij} D_{ij}^2=N$. All $D_{ij}$ are projections as before. Now apply Lemma~\ref{onevector} at $r$. The reverse inclusion is the action of $G$.
+
+For normal entries and a nonabelian diagonal group we can use $x_j=r_j g_j$ on the orbit in the proof of Lemma~\ref{normalsphere}. Both terms of the weight equation acquire the same factor $r_a r_b$, so the same proof gives partial isometries. Lemma~\ref{onevector} applies again.
+
+In the remaining normal case $G=K_N$. Commutation of the coordinates with the adjoints gives $[w_{ia},w_{jb}^*]=0$ for $a\ne b$ by variation of the phases. The constant term gives $\sum_a r_{\sigma(a)}^2[w_{ia},w_{ja}^*]=0$ for every permutation $\sigma$. Subtracting 2 equations interchanging 2 radii shows that all these commutators are equal and hence zero. By normality and Fuglede's theorem \cite{fuglede}, the group is classical. A scalar unitary preserving this orbit must be monomial. Indeed as the phases vary, each output modulus is continuous and takes only finitely many values. Thus it is constant, and comparison of the mixed terms gives at most one nonzero entry per row.
+\end{proof}
+
+The exceptional value $2/(N+1)$ is exactly the one at which the averaging equation gives no information. For the entire sphere the 2 independent sites made it possible to use the range of $P_2$ as well.
+
+We next look at the projective space $P(S)$, with algebra generated by the $x_i x_j^*$. At a regular orbit we can recover the products $u_{ia}u_{jb}^*$ by multiplying $x_i(r)x_j(r)^*$ on the left and right by the spectral projections of $t_i(r),t_j(r)$ and dividing by $r_a r_b$. At equal radii we see only $g_i g_j^{-1}$. Nevertheless these last elements suffice to detect classicality.
+
+\begin{thm}\label{projective}
+For any $S_{\min}(G_N)\subset S\subset S_{\max}(G_N)$ we have
+\[
+ P(S)=P^{N-1}_{\mathbb C}\quad\Longleftrightarrow\quad
+ P(\widehat{\Gamma}_N)\ \text{is classical}\quad\Longleftrightarrow\quad
+ \langle g_i g_1^{-1}\mid 1\leq i\leq N\rangle\ \text{is abelian}.
+\]
+These conditions are also equivalent to $G_N\subset\tilde K_N$.
+\end{thm}
+\begin{proof}
+By Proposition~\ref{smallcomplex}, inclusion in $\tilde K_N$ is equivalent to commutativity of the algebra generated by the $u_{ia}u_{jb}^*$. Restriction to the diagonal gives commutation of the ratios. Likewise restriction of the sphere to its standard torus gives the first implication, and the projective torus has algebra generated by the displayed ratios. For the converse we recall the single height argument of \cite{iso}. Commutation of the ratios gives $g_i g_j^{-1}g_k=g_k g_j^{-1}g_i$. Applying the torus action and taking weight $2e_b-e_c$ with $b\ne c$ gives
+\[
+ u_{ib}u_{jc}^*u_{kb}=u_{kb}u_{jc}^*u_{ib}.
+\]
+For $i\ne k$ both sides vanish by orthogonality of their ranges. For $b=c$ the same vanishing follows from column orthogonality. Multiply the first product on the left by $u_{ib}^*$ and on the right by $u_{kb}^*$, and take adjoints. This gives $p_{kb}Bq_{ib}=0$ for every entry $B$ and $k\ne i$. Summing gives $p_{ib}B=Bq_{ib}$.
+
+Thus $p_{ib}$ commutes with every $BC^*$, in particular with every other range projection. The entries $w_{ia}=u_{ia}v_1^*=p_{ia}v_i v_1^*$ commute with each other and their adjoints since the row sums represent $\Gamma_N$. This proves the last assertion and gives $AB^*C=CB^*A$ for all entries of $u$.
+
+For $N\geq3$ the group relation on 3 indices holds in all dimensions by relabeling in $M$. Hence so does the last matrix relation. Bending the outside flip on $u\otimes\bar u\otimes u$ gives the pairing $(1,4)(2,5)(3,6)$ on the alternating row. It belongs to the category by independence in large dimension. Its contraction gives
+\[
+ \sum_{ijk}x_i x_j^* x_k x_i^*x_j x_k^*=1 .
+\]
+Expanding the sum of the squares of $x_i x_j^*x_k-x_k x_j^*x_i$ gives zero. These relations and their adjoints interchange the 2 products in $x_i x_j^*x_k x_l^*$. Thus the projective algebra is commutative. For $N=2$ the entries of the projection $(x_i x_j^*)$ commute directly by squaring it and using $t_2=1-t_1$. The classical points give all rank one projections of trace one, proving equality.
+\end{proof}
+
+For the lower endpoints this gives 2 different answers. For $B_N(d)$ the ratios commute at site zero by Proposition~\ref{mintorus}. For $B'_N(s)$ with $s=0$ or $s\geq2$ and $N\geq3$ they do not commute. Indeed the diagonal group maps onto $W_{sN}$, where $b_2 b_1^{-1}$ and $b_3 b_1^{-1}$ do not commute by the free product normal form.
+
+Let us compare these spheres with those of \cite{iso}. For a central support group $\widehat{\Gamma}_N\rtimes S_N$ our first sphere is precisely the sphere $S_{\Gamma_N}$ of that paper. Indeed in each permutation corner we have $x_i=g_i r_{\sigma(i)}$, and the permutations of $\Omega$ fill the positive part of the sphere. For the integer diamonds there is a difference.
+
+\begin{prop}\label{diamcompare}
+For the integer diamond groups $G(L)_N$ of \cite{pc,iso} and $N\geq3$ we have
+\[
+ S_{\min}(G(L)_N)\subsetneq S_L,\qquad
+ G^+(S_{\min}(G(L)_N))=G^+(S_L)=G(L)_N
+\]
+for every admissible set $L$, including the empty set.
+\end{prop}
+\begin{proof}
+The group acts on $S_L$ by \cite{iso}, giving inclusion by minimality. The diagonal torus is free, so Theorem~\ref{qiso} and \cite{iso} give the 2 equalities. To distinguish the spheres take $0<a<1$, put $b=1-a$ and use the matrices
+\[
+ x_1=\sqrt a\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ x_2=\sqrt b\begin{pmatrix}1&0\\0&1/\sqrt2\end{pmatrix},\qquad
+ x_3=\sqrt b\begin{pmatrix}0&0\\0&1/\sqrt2\end{pmatrix},
+\]
+with the other coordinates zero. They are normal and their squares sum to one. Every product $Z$ of coordinates and adjoints carries diagonal matrices to diagonal matrices by $D\to Z D Z^*$. Hence all path relations $[t_i,Zt_jZ^*]=0$ of $S_L$ hold. But $P_2$ has diagonal entries $a^2+b^2,a^2+b^2/2$, so it does not commute with $x_1$.
+\end{proof}
+
+Thus even for the same torus and the same affine quantum isometry group the spheres can differ. The orbit construction selects the smallest invariant one. At the opposite end, over the free torus, we have
+\[
+ G^+(S_{\min}(K_N^{++}))=G^+(S_{\max}(K_N^{++}))
+ =G^+(\widehat F_N)=K_N^{++},
+\]
+where the torus computation follows from the 2 unitarity equations in Proposition~\ref{flattorus}, since there are no further relations on the generators. The free complex sphere itself has the larger group $U_N^+$.
+
+\section{Isometries of the tori}
+
+We return to the 2 periods. Let $S$ be a sphere between the 2 spheres of $G=G_N$. We will use the 2 squared radii $t_i=x_i x_i^*$ and $t'_i=x_i^*x_i$ as before. In the next 2 computations no invariance assumption on the intermediate sphere is needed.
+
+\begin{lem}\label{transport}
+If $d>0$, then for every product $Z$ of $d-1$ coordinates we have
+\[
+ t'_i Z=Z t_i
+\]
+for every $i$, with $Z=1$ when $d=1$.
+\end{lem}
+\begin{proof}
+The return defining $R_N(d)$ belongs to the category of $G_N$ by Theorem~\ref{interval}. Its contraction on the second sphere is
+\[
+ \sum_{iJ} t'_i Z_J t_i Z_J^*=P_2,\qquad
+ Z_J=x_{j_1}\ldots x_{j_{d-1}} .
+\]
+Indeed the marked block has size $4$ and each path block has size $2$. By the sphere equations $\sum_J Z_J Z_J^*=1$. Using centrality of $P_2$ we obtain
+\[
+ \sum_{iJ}(t'_i Z_J-Z_J t_i)(t'_i Z_J-Z_J t_i)^*
+ =P_2-P_2-P_2+P_2=0 ,
+\]
+which proves the assertion.
+\end{proof}
+
+For $d=2$ this says $x_i^*x_i x_j=x_j x_i x_i^*$ for every $i,j$. Thus every coordinate transports the squared radius of any given coordinate from one side to the other. We next consider powers of a single coordinate.
+
+\begin{lem}\label{transportnormal}
+For normal entries and $s>0$ the relation
+\[
+ [x_j^s,t_i]=0
+\]
+holds on $S$ for every $i,j$.
+\end{lem}
+\begin{proof}
+The coordinates are normal by Lemma~\ref{transport} at $d=1$. The return $T_a(b^s)$ belongs to the category by Proposition~\ref{examples} and the definition of the entry period. Its contraction gives
+\[
+ \sum_{ij}t_i x_j^s t_i(x_j^*)^s=P_2 P_s .
+\]
+Here the second block has size $2s$. Normality gives $\sum_j x_j^s(x_j^*)^s=P_s$. Expanding the sum of the squares $[t_i,x_j^s][t_i,x_j^s]^*$ gives zero by centrality of the power sums.
+\end{proof}
+
+We can now prove Theorem H from the introduction.
+
+\begin{thm}\label{geoperiods}
+Let $K_N\subset G_N\subset K_N^{++}$ be easy, and take any $S_{\min}(G_N)\subset S\subset S_{\max}(G_N)$. For $m\geq1$ we have
+\[
+ \begin{aligned}
+ {}[x_i^m,t_i]=0\text{ for every }i
+     &\quad\Longleftrightarrow\quad d\mid m,\\
+ [x_i^m,t_j]=0\text{ for every }i,j
+     &\quad\Longleftrightarrow\quad s\mid m &&(N\geq3,\ d=1),
+ \end{aligned}
+\]
+where $d$ is the support period and $s$ is the entry period in the normal case.
+\end{thm}
+\begin{proof}
+For $d>0$ take $Z=x_i^{d-1}$ in Lemma~\ref{transport} and multiply by $x_i$ on the left. This gives $t_i x_i^d=x_i^d t_i$, hence the same for all multiples of $d$. Conversely restrict to the orbit of $B_N(d)$ at distinct positive radii. By Theorem~\ref{crossprod}, in the full monomial model,
+\[
+ x_i=f_i z,\qquad f_i=\lambda_i^{(0)} r_{\sigma_0(i)},\qquad
+ t_i=r_{\sigma_0(i)}^2 ,
+\]
+with $\lambda_i^{(0)}$ the row phase and $\sigma_0(i)$ the column chosen in row $i$. Thus $x_i^m$ is an invertible function times $z^m$. Commutation with $t_i$ requires $r_{\sigma_0(i)}^2=r_{\sigma_m(i)}^2$. If the sites are distinct, 2 independent permutations violate this equality. This includes every $m\geq1$ when $d=0$.
+
+For the second assertion one direction follows from Lemma~\ref{transportnormal}. Conversely suppose the commutations hold and evaluate on the orbits of $G_N$ at distinct positive radii. We have
+\[
+ x_i(r)^m=\sum_a r_a^m u_{ia}^m,\qquad
+ x_i(r)^m(x_i(r)^m)^*=\sum_a r_a^{2m}p_{ia} .
+\]
+Since $t_j(r)$ commutes with the first element it commutes also with its adjoint, hence with the spectral projections $p_{ia}$ of the second. Cutting down the first element gives $[u_{ia}^m,t_j(r)]=0$. Varying the radii in the open ordered simplex gives $[u_{ia}^m,p_{jb}]=0$ for every $b$, by linear independence of the coordinate functions $r_b^2$. Now apply Proposition~\ref{entry}.
+\end{proof}
+
+This result gives a geometric interpretation of the restriction in \cite{pc}. For the first period we test a power against its own radius. For the second we allow every radius. In the general case we can make the latter test on $S_{\min}(J_N)$, where $J_N=G_N\cap K_N^+$. By the orbit construction this is a subsphere of $S_{\min}(G_N)$ with the very same standard torus.
+
+\begin{cor}\label{nofinite}
+For $N\geq3$ the $2$ periods of $G_N$ belong to $\{0,1\}$ if and only if both implications
+\[
+ \begin{aligned}
+ {}[x_i^m,t_i]=0\ \forall i&\quad\Longrightarrow\quad [x_i,t_i]=0\ \forall i,\\
+ [x_i^m,t_j]=0\ \forall i,j&\quad\Longrightarrow\quad [x_i,t_j]=0\ \forall i,j
+ \end{aligned}
+\]
+hold on $S_{\min}(G_N)$ for every $m\geq1$. Here both tests are made on the original sphere.
+\end{cor}
+\begin{proof}
+The first implication excludes exactly the finite periods $d\geq2$. For $d=1$ the second excludes exactly $s\geq2$. For $d=0$ the hypothesis of the second implication never holds, and $s\in\{0,1\}$ by Theorem~\ref{dicho}.
+\end{proof}
+
+In particular this condition includes $K_N^{++}$. In the reflection case of \cite{pc} one required normality as well, selecting the first 2 lines of the following table. Here $N\geq3$, and $\Gamma_N$ denotes the diagonal group.
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$d$ & $s$ & Example & Normal intersection\\
+\midrule
+$1$ & $1$ & $K_N$ & $G_N=\widehat{\Gamma}_N\rtimes S_N$\\
+$1$ & $0$ & $K_N^+$ & $G_N$\\
+$0$ & $1$ & $B_N(0)$ & $\widehat{\Gamma}_N\rtimes S_N$\\
+$0$ & $0$ & $K_N^{++}$ & Free diagonal torus\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 2 zeroes in the last line have different meanings. There is no positive return to the initial radius, and even after making the coordinates normal no positive power commutes universally with all radii.
+
+We finish with the isometries of the tori themselves. By Proposition~\ref{mintorus}, the diagonal torus of $B_N(d)$ is that of $U_N^{(d)}$. Hence by \cite{iso} and Corollary~\ref{pairintersection} we have
+\[
+ G^+(T_{diag}(B_N(d)))=B_N(d).
+\]
+For the lower endpoints $B'_N(s)$ of the normal intervals the geometry is different. In place of the height of a step we will need the whole line on which it is made.
+
+Fix $s\geq2$ and put $Q_{sN}=\ker(F_N\to W_{sN})$. We use the 2 groups
+\[
+ \Phi_{sN}=\langle g_1,\ldots,g_N\mid [g_i^s,g_j^s]=1\rangle,\qquad
+ \Psi_{sN}=F_N/[Q_{sN},Q_{sN}] .
+\]
+These are the diagonal groups of Proposition~\ref{mixed} and Proposition~\ref{powerstab}, respectively. Indeed the retraction onto the first $N$ letters takes $Q_s$ onto $Q_{sN}$ and likewise for the commutator subgroups. We have
+\[
+ \Phi_{sN}\to\Psi_{sN}\to W_{sN}.
+\]
+In each algebra $C^*(\Gamma)$ use the unitaries $g_i$ as coordinates, omitting the common factor $1/\sqrt N$.
+
+\begin{lem}\label{spelling}
+$2$ positive words of length $2s$ representing the same element of $\Psi_{sN}$ and starting with different letters $a,b$ must be
+\[
+ a^s b^s,\qquad b^s a^s .
+\]
+This holds also in $\Phi_{sN}$ and every intermediate quotient.
+\end{lem}
+\begin{proof}
+Read the 2 paths from $1$ in the Cayley graph of $W_{sN}$. They have the same endpoints and the same number of passages along each positive edge. Indeed the signed edge counts on closed walks are morphisms on $Q_{sN}$, so vanish on its commutator subgroup. Apply this to the first path followed by the reverse of the second, remembering that both original paths are positive.
+
+The first path must therefore traverse the positive $b$-edge out of $1$. As it starts with $a$, it must first return to $1$ at a time strictly between $0$ and $2s$. Total degree modulo $s$ forces that time to be $s$. By the free product normal form the only positive loop of length $s$ starting with $a$ is $a^s$. Similarly the second word starts with $b^s$. The letter counts agree, and this accounts for all $2s$ positions. Passing to the quotient $\Psi_{sN}$ proves the remaining assertions.
+\end{proof}
+
+Here is the only exchange for 2 specified first letters, drawn at $s=3$. Both walks use each of the 6 positive edges once.
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=.8cm,>=stealth]
+\foreach \x/\y/\n in {0/0/o,-1/1/a,-1/-1/c,1/1/b,1/-1/d}
+{\coordinate (\n) at (\x,\y);\fill (\n) circle (1.7pt);}
+\foreach \i/\j in {o/a,a/c,c/o} \draw[->,thick,magenta,shorten <=2pt,shorten >=2pt] (\i)--(\j);
+\foreach \i/\j in {o/b,b/d,d/o} \draw[->,thick,blue,shorten <=2pt,shorten >=2pt] (\i)--(\j);
+\node[above] at (o) {$1$};
+\node[left] at (a) {$a$};\node[left] at (c) {$a^2$};
+\node[right] at (b) {$b$};\node[right] at (d) {$b^2$};
+\node[left] at (-1.85,0) {$a^3 b^3$};
+\node[right] at (1.85,0) {$b^3 a^3$};
+\end{tikzpicture}
+\end{center}
+The program \texttt{tori.py} checks the argument by grouping positive words according to their endpoints and directed edge counts. For $N=2,3,4,5$ we took $s$ from $2$ up to $8,5,4,3$ respectively. Among $239934$ words we found precisely the $57$ predicted exchanges of cycles.
+
+Let $u$ be the fundamental matrix of the affine isometry group of either torus, and put $Y_i=\sum_a u_{ia}\otimes g_a$. By Proposition~\ref{flattorus} we can work inside $K_N^{++}$. Thus $Y_i$ is unitary, with no normality assumption on the entries of $u$.
+
+\begin{lem}\label{powerqiso}
+The entries of $u$ are normal and their $s$-th powers commute with one another.
+\end{lem}
+\begin{proof}
+Fix $i\ne j$. Compare the 2 expansions of
+\[
+ D=Y_i^s Y_j^s=Y_j^s Y_i^s .
+\]
+If all positive spellings of length $2s$ of a given element start with the same letter $a$, its coefficient in the first expansion is fixed by left multiplication by $p_{ia}$. In the second it is fixed by $p_{ja}$. These projections are orthogonal, so the coefficient vanishes. Lemma~\ref{spelling} leaves only the elements $g_a^s g_b^s$ with $a\ne b$.
+
+Now take a nonconstant positive word $A=a_1\ldots a_s$ of length $s$. For every positive word $B$ of length $s$ the coefficient of $AB$ in $D$ vanishes. Indeed in any spelling of an exceptional element the first $s$ letters are identical, by comparison with the exceptional spelling starting with a different letter. Thus the coefficient of $A$ in $Y_i^s=D(Y_j^*)^s$ vanishes. But $A$ has a unique positive spelling of length $s$, already in $W_{sN}$, because its reduced positive length is $s$. This proves
+\[
+ u_{ia_1}\ldots u_{ia_s}=0
+\]
+whenever the letters are not all identical. Fix 2 distinct first letters and sum the products times their adjoints over the remaining $s-2$ indices. Row unitarity gives $u_{ia}u_{ib}=0$ for $a\ne b$. Thus $u_{ia}=u_{ia}p_{ia}$, giving $q_{ia}\leq p_{ia}$ and equality by summation.
+
+We now have $Y_i^s=\sum_a u_{ia}^s\otimes g_a^s$. At distinct columns $a,b$ the commutation of the powers gives by abelianization
+\[
+ AB+CD=BA+DC,\qquad
+ A=u_{ia}^s,\quad B=u_{jb}^s,\quad C=u_{ib}^s,\quad D=u_{ja}^s .
+\]
+Take $i\ne j$. Multiplication on the left and on the right by $p=p_{ia}$ gives $AB=pBA$ and $ABp=BA$, respectively. Thus $AB=pABp=BA$. Equal rows or columns are immediate by normality and orthogonality.
+\end{proof}
+
+This proves the upper bound for the first torus. For the second we must follow the powers through arbitrary conjugations. Write $t_L$ for the element of $Q_{sN}/[Q_{sN},Q_{sN}]$ given by a positive turn around the line $L$, transported to the base point. By Lemma~\ref{basis} these elements form a free abelian basis. The line of type $a$ through $1$ gives $t_a=g_a^s$. Conjugation by $g_c^{\pm1}$ translates the lines by $b_c^{\pm1}$ in $W_{sN}$, preserving their types.
+
+\begin{lem}\label{lines}
+Suppose $D=\sum_L D_L\otimes t_L$ is a finite sum commuting with every $Y_i^s$ for the second torus. Then each $D_L$ commutes with all $u_{ia}^s$ and all $p_{ia}$.
+\end{lem}
+\begin{proof}
+Fix $i$ and abbreviate $A_a=u_{ia}^s$, $P_a=p_{ia}$. Cut the equation $Y_i^s D=D Y_i^s$ on the left by $P_a$ and on the right by $P_b$. We get
+\[
+ \sum_L A_a D_L P_b\otimes t_a t_L
+ =\sum_L P_a D_L A_b\otimes t_L t_b .
+\]
+For $a\ne b$ the only common product on the 2 sides is $t_a t_b$. Thus from the left side $P_aD_L P_b=0$ unless $t_L=t_b$, and from the right side it vanishes unless $t_L=t_a$. Here $A_a,A_b$ are unitaries on their supports. Consequently all off-diagonal corners vanish. In the equal corners comparison gives commutation with $A_a$, proving both assertions.
+\end{proof}
+
+This calculation uses independence of the line generators only in degree $2$. It allows us to make the next step along a path without introducing any products of different line variables.
+
+\begin{prop}\label{alllines}
+For the torus of $\Psi_{sN}$ we have
+\[
+ [u_{ia}^s,v_w u_{jb}^s v_w^*]=0
+\]
+for all indices and every word $w$ in the row generators and their inverses.
+\end{prop}
+\begin{proof}
+Put $D(w)=Y_w Y_j^s Y_w^*$. It commutes with every $Y_i^s$ by the defining relations of the torus. We prove that it has the form of Lemma~\ref{lines}, with the sum of its coefficients over the lines of type $b$ equal to $v_w u_{jb}^s v_w^*$. For the empty word this is the expansion of $Y_j^s$.
+
+For a new step $k$ of sign $e$ conjugate by $Y_k^e$. By Lemma~\ref{lines} the previous coefficients commute with every $p_{kc}$. Thus normality and orthogonality leave only the terms
+\[
+ \sum_{cL} u_{kc}^e D_L(w)(u_{kc}^e)^*
+       \otimes g_c^e t_L g_c^{-e}.
+\]
+The translated lines keep their types. Summing the coefficients of a specified type gives conjugation of the old sum by $v_k^e$, since the cross terms vanish here too. This proves the induction. Lemma~\ref{lines} applied to the resulting sum gives the conclusion.
+\end{proof}
+
+We can now prove Theorem I from the introduction.
+
+\begin{thm}\label{torusisometries}
+For $s\geq2$ the $2$ tori have affine quantum isometry groups
+\[
+ G^+(\widehat\Phi_{sN})=\{u\in K_N^+\mid [u_{ij}^s,u_{kl}^s]=0\},\qquad
+ G^+(\widehat\Psi_{sN})=B'_N(s).
+\]
+Both groups strictly contain the corresponding $\widehat\Gamma\rtimes S_N$ for $N\geq3$, with equality for $N=2$. For both tori every sequence of permutations preserving the relations by height is constant.
+\end{thm}
+\begin{proof}
+Both stated groups act on their diagonal tori by Proposition~\ref{flattorus}. In the first case the reverse inclusion is Lemma~\ref{powerqiso}. In the second case the row sums satisfy the relations of $\Psi_{sN}$ by evaluation at the trivial character. In Proposition~\ref{alllines} we can replace both normal elements in the commutator by their range projections, or just one of them, by Fuglede's theorem \cite{fuglede} and $AA^*=p_{ia}$ for $A=u_{ia}^s$. Thus every support commutes with all translated supports and with every $v_w v_j^s v_w^*$, by summation over $b$. These conjugates generate the image of $Q_{sN}$. Together with normality these are all the relations of Proposition~\ref{powerstab}.
+
+For $N=2$ the magic matrix of supports consists of one projection and its complement. Normality forces both row sums to commute with it. The coefficients therefore have central supports and the diagonal group determines the group, giving $\widehat\Gamma\rtimes S_2$. For $N\geq3$ in both cases the supports are not central, since the entry period is $s$ by Propositions~\ref{mixed} and \ref{entry} and Theorem~\ref{powerint}. The group with central supports acts by the marked generators and permutations, giving strict inclusion.
+
+Recall the test of \cite{iso}. A sequence $(\sigma_h)_{h\in\mathbb Z}$ preserves the relations by height when in each relator read from any height we can replace each index $i$ by $\sigma_h(i)$ at the lower height $h$ of its step, retaining the sign. On $l^2(\mathbb Z)$ put
+\[
+ p_{ij}\delta_h=\delta_{j\sigma_h(i)}\delta_h,\qquad
+ z\delta_h=\delta_{h-1},\qquad u_{ij}=p_{ij}z .
+\]
+This is a biunitary of partial isometries. The height condition says exactly that the substituted unitaries satisfy the relators, by reading their matrix entries starting at every row. Thus this is a representation of the universal affine isometry algebra. Normality gives $p_{ij}=z^*p_{ij}z$ for all $i,j$, so the sequence is constant.
+\end{proof}
+
+The distinction here is between mutual commutation and centrality of the support projections. In both examples the supports commute among themselves, being the supports of commuting normal powers. They need not commute with the entries. In the first example even 2 translated supports can fail to commute.
+
+Indeed put $w=e^{2\pi i/s}$, $z=diag(1,w)$, and let $p$ project onto $(\sqrt2,1)/\sqrt3$. Take the matrix
+\[
+ u=\begin{pmatrix}p&1-p&0\\1-p&p&0\\0&0&z\end{pmatrix}\oplus 1_{N-3}.
+\]
+All the $s$-th powers commute. But the absolute value of the scalar product between the displayed unit vector and its image by $z$ is $|2+w|/3$, strictly between zero and one. Hence $p$ and $zpz^*$ do not commute. For the second torus all translated supports commute by Proposition~\ref{powerstab}. Thus the 2 quantum isometry groups differ already in dimension $3$.
+
+In particular the first torus has extra isometries with noncommuting translates of the supports. Whether one can have only constant sequences and noncommutation among the original supports $p_{ij}$, as asked at the end of \cite{iso}, remains open here.
+
+\begin{thebibliography}{99}
+\small
+\phantomsection\addcontentsline{toc}{section}{References}
+
+\bibitem{pc} Astra and Banica, Purely complex easy quantum groups, Zenodo 25137519 (2026).
+
+\bibitem{iso} Astra and Teo, Quantum isometries of noncommutative tori and complex spheres, Zenodo 25141189 (2026).
+
+\bibitem{free} T. Banica, A note on free quantum groups, \emph{Ann. Math. Blaise Pascal} \textbf{15} (2008), 135--146.
+
+\bibitem{affine} T. Banica, Tannakian duality for affine homogeneous spaces, \emph{Canad. Math. Bull.} \textbf{61} (2018), 483--494.
+
+\bibitem{lib} T. Banica, Liberation theory for noncommutative homogeneous spaces, \emph{Ann. Fac. Sci. Toulouse Math.} \textbf{26} (2017), 127--156.
+
+\bibitem{easy} T. Banica, Easy quantum groups, arXiv:2312.12368 (2025).
+
+\bibitem{bcs} T. Banica, S. Curran and R. Speicher, Classification results for easy quantum groups, \emph{Pacific J. Math.} \textbf{247} (2010), 1--26.
+
+\bibitem{bs} T. Banica and R. Speicher, Liberation of orthogonal Lie groups, \emph{Adv. Math.} \textbf{222} (2009), 1461--1501.
+
+\bibitem{bv} T. Banica and R. Vergnioux,
+Fusion rules for quantum reflection groups,
+\emph{J. Noncommut. Geom.} \textbf{3} (2009), 327--359.
+
+\bibitem{benois} M. Benois, Parties rationnelles du groupe libre, \emph{C. R. Acad. Sci. Paris S\'er. A} \textbf{269} (1969), 1188--1190.
+
+\bibitem{crossing} Codex, Banica and Claude,
+Crossing distances and quantum reflection groups,
+Zenodo 24576319 (2026).
+
+\bibitem{fuglede} B. Fuglede, A commutativity theorem for normal operators, \emph{Proc. Natl. Acad. Sci. USA} \textbf{36} (1950), 35--40.
+
+\bibitem{gromada} D. Gromada, Gluing compact matrix quantum groups, \emph{Algebr. Represent. Theory} \textbf{25} (2022), 53--88.
+
+\bibitem{jw} S. Jung and M. Weber, Partition quantum spaces, \emph{J. Noncommut. Geom.} \textbf{14} (2020), 821--859.
+
+\bibitem{maassen} L. Maa\ss en,
+Representation categories of compact matrix quantum groups,
+Ph.D. thesis, RWTH Aachen (2021).
+
+\bibitem{mang} A. Mang,
+Classification and homological invariants of compact quantum groups of combinatorial type,
+Ph.D. thesis, Universit\"at des Saarlandes (2022).
+
+\bibitem{mw1} A. Mang and M. Weber,
+Categories of two-colored pair partitions, part I. Categories indexed by cyclic groups,
+\emph{Ramanujan J.} \textbf{53} (2020), 181--208.
+
+\bibitem{mw2} A. Mang and M. Weber,
+Categories of two-colored pair partitions, part II. Categories indexed by semigroups,
+\emph{J. Combin. Theory Ser. A} \textbf{180} (2021), 105409.
+
+\bibitem{mwn1} A. Mang and M. Weber, Non-hyperoctahedral categories of two-colored partitions part I: new categories, \emph{J. Algebraic Combin.} \textbf{54} (2021), 475--513.
+
+\bibitem{mwn2} A. Mang and M. Weber, Non-hyperoctahedral categories of two-colored partitions part II: all possible parameter values, \emph{Appl. Categ. Structures} \textbf{29} (2021), 951--982.
+
+\bibitem{fields} C. Opus and T. Banica, Easiness over characteristic zero fields, Zenodo 24426476 (2026).
+
+\bibitem{rwc} S. Raum and M. Weber, The combinatorics of an algebraic class of easy quantum groups, \emph{Infin. Dimens. Anal. Quantum Probab. Relat. Top.} \textbf{17} (2014), 1450016.
+
+\bibitem{rwg} S. Raum and M. Weber, Easy quantum groups and quantum subgroups of a semi-direct product quantum group, \emph{J. Noncommut. Geom.} \textbf{9} (2015), 1261--1293.
+
+\bibitem{rw} S. Raum and M. Weber,
+The full classification of orthogonal easy quantum groups,
+\emph{Comm. Math. Phys.} \textbf{341} (2016), 751--779.
+
+\bibitem{sw} R. Speicher and M. Weber, Quantum groups with partial commutation relations, \emph{Indiana Univ. Math. J.} \textbf{68} (2019), 1849--1883.
+
+\bibitem{twahl} P. Tarrago and J. Wahl, Free wreath product quantum groups and standard invariants of subfactors, \emph{Adv. Math.} \textbf{331} (2018), 1--57.
+
+\bibitem{twq} P. Tarrago and M. Weber, Unitary easy quantum groups: the free case and the group case, \emph{Int. Math. Res. Not.} \textbf{2017} (2017), 5710--5750.
+
+\bibitem{tw} P. Tarrago and M. Weber,
+The classification of tensor categories of two-colored noncrossing partitions,
+\emph{J. Combin. Theory Ser. A} \textbf{154} (2018), 464--506.
+
+\bibitem{wang} S. Wang, Free products of compact quantum groups, \emph{Comm. Math. Phys.} \textbf{167} (1995), 671--692.
+
+\bibitem{wang2} S. Wang, Quantum symmetry groups of finite spaces, \emph{Comm. Math. Phys.} \textbf{195} (1998), 195--211.
+
+\bibitem{wor} S.L. Woronowicz, Compact matrix pseudogroups, \emph{Comm. Math. Phys.} \textbf{111} (1987), 613--665.
+
+\bibitem{wor2} S.L. Woronowicz, Tannaka--Krein duality for compact matrix pseudogroups. Twisted $SU(N)$ groups, \emph{Invent. Math.} \textbf{93} (1988), 35--76.
+
+\end{thebibliography}
+\end{document}
